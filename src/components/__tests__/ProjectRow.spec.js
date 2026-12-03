@@ -46,14 +46,18 @@ describe('ProjectRow', () => {
     expect(wrapper.emitted('toggle')).toHaveLength(1)
   })
 
-  it('shows the screenshot, badges and stack when open', () => {
+  it('shows the badges and stack when open', () => {
     const wrapper = mountRow({ open: true })
-    const image = wrapper.find('img')
 
     expect(wrapper.find('button').attributes('aria-expanded')).toBe('true')
-    expect(image.attributes('alt')).toBe('Screenshot of Test Project')
     expect(wrapper.findAll('.project__badge')[0].classes()).toContain('project__badge--live')
     expect(wrapper.findAll('.project__tech')).toHaveLength(2)
+  })
+
+  it('highlights the project that is in front of the fan', () => {
+    const wrapper = mountRow({ active: true })
+
+    expect(wrapper.find('.project--active').exists()).toBe(true)
   })
 
   it('opens links in a new tab safely', () => {

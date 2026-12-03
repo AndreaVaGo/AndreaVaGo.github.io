@@ -6,6 +6,7 @@ import HeroSection from '@/components/HeroSection.vue'
 import AboutSection from '@/components/AboutSection.vue'
 import CinemaSection from '@/components/CinemaSection.vue'
 import ProjectsSection from '@/components/ProjectsSection.vue'
+import SkillsSection from '@/components/SkillsSection.vue'
 import ContactSection from '@/components/ContactSection.vue'
 
 // The intro plays once per visit, and never for people who prefer less motion
@@ -45,6 +46,7 @@ function onIntroDone() {
     <AboutSection />
     <CinemaSection />
     <ProjectsSection />
+    <SkillsSection />
     <ContactSection />
   </main>
 </template>

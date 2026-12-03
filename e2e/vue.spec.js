@@ -1,9 +1,11 @@
 import { test, expect } from '@playwright/test'
 
-test('shows the hero title on the home page', async ({ page }) => {
+test('shows my name as the main heading', async ({ page }) => {
   await page.goto('/')
 
-  await expect(page.locator('h1')).toContainText('Full Stack')
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Andrea Vallina González' }),
+  ).toBeVisible()
 })
 
 test('switches the page to english', async ({ page }) => {
@@ -11,7 +13,7 @@ test('switches the page to english', async ({ page }) => {
 
   await page.getByRole('button', { name: 'EN' }).click()
 
-  await expect(page.getByRole('link', { name: 'Hop on the train' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'See projects' })).toBeVisible()
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
 })
 
@@ -24,13 +26,12 @@ test('scrolls to the about section from the menu', async ({ page }) => {
   await expect(page.getByRole('article', { name: 'Mi billete de metro' })).toBeVisible()
 })
 
-test('takes you to the journey map from the hero button', async ({ page }) => {
+test('takes you to the projects from the hero button', async ({ page }) => {
   await page.goto('/')
 
-  await page.getByRole('link', { name: 'Subir al tren' }).click()
+  await page.getByRole('link', { name: 'Ver proyectos' }).click()
 
-  await expect(page.getByRole('heading', { level: 2, name: 'Plano del bootcamp' })).toBeInViewport()
-  await expect(page.getByRole('heading', { level: 3, name: 'Línea Backend' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 2, name: 'Paradas destacadas' })).toBeInViewport()
 })
 
 test('shows the featured projects from the menu', async ({ page }) => {

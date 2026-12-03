@@ -2,7 +2,7 @@
   "nav": {
     "label": "Navegación principal",
     "about": "Sobre mí",
-    "journey": "Mi viaje",
+    "journey": "Mi película",
     "projects": "Proyectos",
     "contact": "Contacto",
     "home": "Andrea Vallina González, ir al inicio",
@@ -95,67 +95,62 @@
       "thanks": "¡Gracias por su visita!"
     }
   },
-  "journey": {
-    "eyebrow": "Mi viaje",
-    "title": "Plano del bootcamp",
-    "intro": "Cada estación, algo que aprendí. Cada proyecto, una parada.",
-    "transfer": "Transbordo",
-    "finalLabel": "Final de trayecto",
-    "lines": [
+  "story": {
+    "label": "(02) mi_película",
+    "title": "Mi cambio, en cartelera",
+    "intro": "Haz clic en la entrada: se abre el telón, se apagan las luces y empieza la película.",
+    "ticket": {
+      "room": "ENTRADA · SALA F5",
+      "film": "Del mostrador al código",
+      "seat": "Fila 1 · Butaca ♥",
+      "play": "▶ Ver",
+      "stop": "■ Parar",
+      "number": "N.º 2006",
+      "label": "Ver la película de mi cambio"
+    },
+    "scenes": [
       {
-        "id": "front",
-        "name": "Línea Frontend",
-        "stations": [
-          {
-            "name": "HTML y CSS"
-          },
-          {
-            "name": "JavaScript",
-            "project": "DuckStore"
-          },
-          {
-            "name": "Vue y Pinia",
-            "project": "The Univers of Things"
-          }
-        ]
+        "year": "2006 · ESCENA 1",
+        "icon": "counter",
+        "title": "El mostrador",
+        "subtitle": "12 años atendiendo a personas",
+        "caption": "— ¿En qué puedo ayudarle?"
       },
       {
-        "id": "data",
-        "name": "Línea Datos",
-        "stations": [
-          {
-            "name": "SQL y BBDD"
-          },
-          {
-            "name": "Docker"
-          }
-        ]
+        "year": "2019 · ESCENA 2",
+        "icon": "terminal",
+        "title": "Primer comando",
+        "subtitle": "SMR · IES Bernaldo de Quirós",
+        "caption": "— ¿Y si esto es lo mío?"
       },
       {
-        "id": "back",
-        "name": "Línea Backend",
-        "stations": [
-          {
-            "name": "Java 21"
-          },
-          {
-            "name": "TDD · JUnit 5",
-            "project": "Kata RPG"
-          },
-          {
-            "name": "Spring Boot",
-            "project": "Goxu"
-          },
-          {
-            "name": "Spring Security"
-          },
-          {
-            "name": "Acompáñame",
-            "final": true
-          }
-        ]
+        "year": "2021 · ESCENA 3",
+        "icon": "browser",
+        "title": "Mi primera web",
+        "subtitle": "DAW · IES Doctor Fleming",
+        "caption": "— Esto ya no es un hobby."
+      },
+      {
+        "year": "2023 · ESCENA 4",
+        "icon": "team",
+        "title": "Primeras prácticas",
+        "subtitle": "Desarrolladora full stack · Empatiza Consulting",
+        "caption": "— Del aula a un equipo de verdad."
+      },
+      {
+        "year": "2026 · ESCENA 5",
+        "icon": "clock",
+        "title": "850 horas",
+        "subtitle": "Bootcamp Full Stack · Factoría F5",
+        "caption": "— Test en rojo. Test en verde. Otra vez."
       }
-    ]
+    ],
+    "final": {
+      "year": "HOY",
+      "title": "Full Stack Developer",
+      "subtitleStart": "Fin. O mejor dicho: ",
+      "subtitleEnd": "continuará…"
+    }
   },
   "projects": {
     "eyebrow": "Proyectos",

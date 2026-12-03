@@ -34,43 +34,66 @@
     }
   },
   "about": {
-    "eyebrow": "Sobre mí",
-    "titleLine1": "Mi billete:",
-    "titleLine2": "solo de ida.",
-    "paragraph1": "Trabajé 12 años de cara al público y aprendí lo más importante de un producto: entender a quien lo usa. Después estudié DAW, hice prácticas como desarrolladora y completé el bootcamp Full Stack de Factoría F5.",
-    "paragraph2": "Hoy construyo apps con Java, Spring Boot y Vue, escribiendo primero los tests."
-  },
-  "ticket": {
-    "label": "Mi billete de metro",
-    "type": "Metro · Billete sencillo",
-    "number": "Nº 2006–2026",
-    "stamp": "Validado",
-    "fields": [
+    "label": "(01) sobre_mí",
+    "titleLine1": "Del mostrador",
+    "titleLine2": "al código",
+    "textStart": "Pasé 12 años detrás de un mostrador aprendiendo lo más importante de cualquier producto: ",
+    "textHighlight": "entender a quien lo usa",
+    "textEnd": ". Rasca el tique y verás qué había debajo.",
+    "paragraph2": "Después estudié DAW, hice prácticas como desarrolladora y completé el bootcamp Full Stack de Factoría F5. Hoy construyo apps con Java, Spring Boot y Vue, escribiendo primero los tests.",
+    "stats": [
       {
-        "label": "Origen",
-        "value": "Atención al cliente · 2006"
+        "value": 12,
+        "prefix": "",
+        "suffix": "",
+        "label": "años de cara al público"
       },
       {
-        "label": "Destino",
-        "value": "Full Stack Developer"
+        "value": 850,
+        "prefix": "",
+        "suffix": "h",
+        "label": "de bootcamp certificado"
       },
       {
-        "label": "Vía",
-        "value": "DAW + Factoría F5"
-      },
-      {
-        "label": "Tarifa",
-        "value": "Curiosidad ilimitada"
-      },
-      {
-        "label": "Validez",
-        "value": "Solo ida, sin vuelta"
-      },
-      {
-        "label": "Pasajera",
-        "value": "Andrea Vallina González"
+        "value": 50,
+        "prefix": "+",
+        "suffix": "✓",
+        "label": "tests en verde en esta web"
       }
-    ]
+    ],
+    "scratchHint": "Pasa el ratón (o el dedo) para rascar el tique",
+    "scratchReveal": "Rascar todo",
+    "codeComment": "// Esto siempre estuvo debajo",
+    "receipt": {
+      "label": "Tique de la tienda",
+      "shop": "TIENDA · TIQUE N.º 2006",
+      "served": "Atendido por: Andrea",
+      "items": [
+        {
+          "name": "Atención al cliente",
+          "value": "12 años"
+        },
+        {
+          "name": "Escuchar de verdad",
+          "value": "x ∞"
+        },
+        {
+          "name": "Resolver problemas",
+          "value": "a diario"
+        },
+        {
+          "name": "Paciencia",
+          "value": "de sobra"
+        },
+        {
+          "name": "Trabajo en equipo",
+          "value": "incluido"
+        }
+      ],
+      "totalLabel": "TOTAL",
+      "total": "Saber de personas",
+      "thanks": "¡Gracias por su visita!"
+    }
   },
   "journey": {
     "eyebrow": "Mi viaje",

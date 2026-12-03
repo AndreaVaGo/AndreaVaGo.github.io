@@ -22,8 +22,8 @@ test('scrolls to the about section from the menu', async ({ page }) => {
 
   await page.getByRole('link', { name: 'Sobre mí' }).click()
 
-  await expect(page.getByRole('heading', { level: 2, name: /Mi billete/ })).toBeInViewport()
-  await expect(page.getByRole('article', { name: 'Mi billete de metro' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 2, name: /Del mostrador/ })).toBeInViewport()
+  await expect(page.getByRole('article', { name: 'Tique de la tienda' })).toBeVisible()
 })
 
 test('takes you to the projects from the hero button', async ({ page }) => {

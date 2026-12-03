@@ -34,43 +34,66 @@
     }
   },
   "about": {
-    "eyebrow": "About me",
-    "titleLine1": "My ticket:",
-    "titleLine2": "one way only.",
-    "paragraph1": "I spent 12 years working face to face with customers and learned the most important thing about any product: understanding the people who use it. Then I studied web development (DAW), did an internship as a developer and completed the Full Stack bootcamp at Factoría F5.",
-    "paragraph2": "Today I build apps with Java, Spring Boot and Vue, writing the tests first."
-  },
-  "ticket": {
-    "label": "My metro ticket",
-    "type": "Metro · Single ticket",
-    "number": "No. 2006–2026",
-    "stamp": "Validated",
-    "fields": [
+    "label": "(01) about_me",
+    "titleLine1": "From the counter",
+    "titleLine2": "to code",
+    "textStart": "I spent 12 years behind a shop counter learning the most important thing about any product: ",
+    "textHighlight": "understanding the people who use it",
+    "textEnd": ". Scratch the receipt to see what was underneath.",
+    "paragraph2": "Then I studied web development (DAW), did an internship as a developer and completed the Full Stack bootcamp at Factoría F5. Today I build apps with Java, Spring Boot and Vue, writing the tests first.",
+    "stats": [
       {
-        "label": "Origin",
-        "value": "Customer service · 2006"
+        "value": 12,
+        "prefix": "",
+        "suffix": "",
+        "label": "years with customers"
       },
       {
-        "label": "Destination",
-        "value": "Full Stack Developer"
+        "value": 850,
+        "prefix": "",
+        "suffix": "h",
+        "label": "certified bootcamp"
       },
       {
-        "label": "Route",
-        "value": "DAW + Factoría F5"
-      },
-      {
-        "label": "Fare",
-        "value": "Unlimited curiosity"
-      },
-      {
-        "label": "Validity",
-        "value": "One way, no return"
-      },
-      {
-        "label": "Passenger",
-        "value": "Andrea Vallina González"
+        "value": 50,
+        "prefix": "+",
+        "suffix": "✓",
+        "label": "passing tests on this site"
       }
-    ]
+    ],
+    "scratchHint": "Move your mouse (or finger) to scratch the receipt",
+    "scratchReveal": "Scratch it all",
+    "codeComment": "// This was always underneath",
+    "receipt": {
+      "label": "Shop receipt",
+      "shop": "SHOP · RECEIPT No. 2006",
+      "served": "Served by: Andrea",
+      "items": [
+        {
+          "name": "Customer service",
+          "value": "12 years"
+        },
+        {
+          "name": "Really listening",
+          "value": "x ∞"
+        },
+        {
+          "name": "Solving problems",
+          "value": "daily"
+        },
+        {
+          "name": "Patience",
+          "value": "plenty"
+        },
+        {
+          "name": "Teamwork",
+          "value": "included"
+        }
+      ],
+      "totalLabel": "TOTAL",
+      "total": "Understanding people",
+      "thanks": "Thank you for your visit!"
+    }
   },
   "journey": {
     "eyebrow": "My journey",

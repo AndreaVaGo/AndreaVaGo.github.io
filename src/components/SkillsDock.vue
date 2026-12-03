@@ -39,9 +39,12 @@ defineProps({
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
+  /* As wide as the icons, not as the whole page */
+  width: fit-content;
+  max-width: 100%;
   margin: 0;
-  padding: 14px 18px;
+  padding: 12px 16px;
   border: 1px solid var(--color-border);
   border-radius: 26px;
   background-color: rgba(30, 30, 30, 0.7);
@@ -56,7 +59,7 @@ defineProps({
 .dock__separator {
   align-self: center;
   width: 1px;
-  height: 58px;
+  height: 50px;
   margin: 0 4px;
   background-color: #3a3a3a;
 }
@@ -65,13 +68,13 @@ defineProps({
   position: relative;
   display: grid;
   place-items: center;
-  width: 58px;
-  height: 58px;
+  width: 50px;
+  height: 50px;
   padding: 0;
   border: 0;
-  border-radius: 15px;
+  border-radius: 13px;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   transform-origin: bottom center;
@@ -84,7 +87,7 @@ defineProps({
 }
 
 .dock__text--long {
-  font-size: 11px;
+  font-size: 10px;
 }
 
 /* Dot under the icons I use in my final project */
@@ -131,14 +134,14 @@ defineProps({
 @media (hover: hover) {
   .dock__icon:hover,
   .dock__icon:focus-visible {
-    margin: 0 12px;
-    transform: scale(1.55);
+    margin: 0 10px;
+    transform: scale(1.5);
   }
 
   .dock__item:has(+ .dock__item .dock__icon:hover) .dock__icon,
   .dock__item:hover + .dock__item .dock__icon {
-    margin: 0 6px;
-    transform: scale(1.25);
+    margin: 0 4px;
+    transform: scale(1.2);
   }
 }
 

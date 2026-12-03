@@ -1,33 +1,22 @@
 <script setup>
-import { ref, reactive, computed } from 'vue'
+import { ref, computed } from 'vue'
+import FanCarousel from '@/components/FanCarousel.vue'
 import ProjectRow from '@/components/ProjectRow.vue'
 import { useLanguageStore } from '@/stores/language'
 
 const languageStore = useLanguageStore()
 const projects = computed(() => languageStore.texts.projects)
 
+// The card in front of the fan and the highlighted row are always the same project
+const activeIndex = ref(0)
+
 // Only one project open at a time
 const openName = ref(null)
 
-function toggle(name) {
-  openName.value = openName.value === name ? null : name
+function toggle(project, index) {
+  openName.value = openName.value === project.name ? null : project.name
+  activeIndex.value = index
 }
-
-// Floating preview that follows the mouse over the list
-const list = ref(null)
-const hoveredName = ref(null)
-const pointer = reactive({ x: 0, y: 0 })
-
-function onPointerMove(event) {
-  const box = list.value.getBoundingClientRect()
-  pointer.x = event.clientX - box.left
-  pointer.y = event.clientY - box.top
-}
-
-// No preview for the open project: its screenshot is already on screen
-const previewName = computed(() =>
-  hoveredName.value === openName.value ? null : hoveredName.value,
-)
 </script>
 
 <template>
@@ -43,49 +32,36 @@ const previewName = computed(() =>
         <p class="projects__hint">{{ projects.hint }}</p>
       </header>
 
-      <div
-        ref="list"
-        class="projects__list"
-        @pointermove="onPointerMove"
-        @pointerleave="hoveredName = null"
-      >
-        <ProjectRow
-          v-for="(project, index) in projects.items"
-          :key="project.name"
-          :project="project"
-          :number="String(index + 1).padStart(2, '0')"
-          :open="openName === project.name"
-          @toggle="toggle(project.name)"
-          @pointerenter="hoveredName = project.name"
+      <div class="projects__layout">
+        <FanCarousel
+          v-model:active="activeIndex"
+          class="projects__fan"
+          :items="projects.items"
+          :texts="projects.carousel"
         />
 
-        <div
-          class="preview"
-          :class="{ 'preview--visible': previewName }"
-          :style="{ transform: `translate(${pointer.x}px, ${pointer.y}px)` }"
-          aria-hidden="true"
-        >
-          <img
-            v-for="project in projects.items"
+        <div class="projects__list">
+          <ProjectRow
+            v-for="(project, index) in projects.items"
             :key="project.name"
-            :src="project.image"
-            alt=""
-            class="preview__image"
-            :class="{ 'preview__image--active': previewName === project.name }"
-            width="800"
-            height="450"
+            :project="project"
+            :number="String(index + 1).padStart(2, '0')"
+            :open="openName === project.name"
+            :active="activeIndex === index"
+            @toggle="toggle(project, index)"
+            @pointerenter="activeIndex = index"
           />
+
+          <a
+            href="https://github.com/AndreaVaGo?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="projects__more"
+          >
+            {{ projects.more }} ↗
+          </a>
         </div>
       </div>
-
-      <a
-        href="https://github.com/AndreaVaGo?tab=repositories"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="projects__more"
-      >
-        {{ projects.more }} ↗
-      </a>
     </div>
   </section>
 </template>
@@ -115,68 +91,22 @@ const previewName = computed(() =>
   font-size: 15px;
 }
 
+/* Fan on the left, list on the right */
+.projects__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+/* The fan stays on screen while you scroll the list */
+.projects__fan {
+  position: sticky;
+  top: 40px;
+}
+
 .projects__list {
-  position: relative;
   border-top: 1px solid var(--color-border-soft);
-}
-
-/* While you hover the list, the other projects fade back */
-.projects__list:hover :deep(.project__name) {
-  color: #4a4a4a;
-}
-
-.projects__list:hover :deep(.project__row:hover .project__name),
-.projects__list :deep(.project--open .project__name) {
-  color: var(--color-accent);
-}
-
-/* Preview card that follows the mouse */
-.preview {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 2;
-  width: 360px;
-  margin: -115px 0 0 40px;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-radius: 16px;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    opacity 0.3s ease,
-    transform 0.12s linear;
-}
-
-.preview--visible {
-  opacity: 1;
-}
-
-.preview__image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-  opacity: 0;
-  transform: scale(1.08) rotate(-3deg);
-  transition:
-    opacity 0.3s ease,
-    transform 0.45s var(--ease-bounce);
-}
-
-.preview__image--active {
-  opacity: 1;
-  transform: scale(1) rotate(0);
-}
-
-/* Touch screens have no hover: no preview, just the details */
-@media (hover: none) {
-  .preview {
-    display: none;
-  }
 }
 
 .projects__more {
@@ -191,5 +121,19 @@ const previewName = computed(() =>
 
 .projects__more:hover {
   color: var(--color-accent);
+}
+
+/* Tablets and phones: fan on top, list below */
+@media (max-width: 960px) {
+  .projects__layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .projects__fan {
+    position: static;
+    width: min(520px, 100%);
+    margin: 0 auto;
+  }
 }
 </style>

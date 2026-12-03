@@ -6,6 +6,8 @@ const props = defineProps({
   project: { type: Object, required: true },
   number: { type: String, required: true },
   open: { type: Boolean, default: false },
+  // The project in front of the fan carousel
+  active: { type: Boolean, default: false },
 })
 
 defineEmits(['toggle'])
@@ -14,7 +16,7 @@ const panelId = computed(() => `project-panel-${props.number}`)
 </script>
 
 <template>
-  <article class="project" :class="{ 'project--open': open }">
+  <article class="project" :class="{ 'project--open': open, 'project--active': active }">
     <h3 class="project__heading">
       <button
         type="button"
@@ -34,15 +36,6 @@ const panelId = computed(() => `project-panel-${props.number}`)
     </h3>
 
     <div v-show="open" :id="panelId" class="project__panel">
-      <img
-        :src="project.image"
-        :alt="project.imageAlt"
-        class="project__image"
-        width="800"
-        height="450"
-        loading="lazy"
-      />
-
       <div class="project__details">
         <ul class="project__badges">
           <li
@@ -84,7 +77,7 @@ const panelId = computed(() => `project-panel-${props.number}`)
 /* The big row you hover and click */
 .project__row {
   display: grid;
-  grid-template-columns: 70px minmax(0, 1fr) auto 40px;
+  grid-template-columns: 56px minmax(0, 1fr) auto 32px;
   align-items: center;
   gap: 16px;
   width: 100%;
@@ -124,7 +117,7 @@ const panelId = computed(() => `project-panel-${props.number}`)
 }
 
 .project__name {
-  font-size: clamp(36px, 6vw, 64px);
+  font-size: clamp(34px, 4.6vw, 56px);
   font-weight: 700;
   letter-spacing: -0.05em;
   line-height: 1;
@@ -147,6 +140,7 @@ const panelId = computed(() => `project-panel-${props.number}`)
 
 .project__row:hover .project__name,
 .project__row:focus-visible .project__name,
+.project--active .project__name,
 .project--open .project__name {
   color: var(--color-accent);
 }
@@ -164,17 +158,7 @@ const panelId = computed(() => `project-panel-${props.number}`)
 
 /* Details when the row is open */
 .project__panel {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 40px;
-  padding: 8px 0 48px 24px;
-}
-
-.project__image {
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  padding: 8px 0 40px 24px;
 }
 
 .project__details {
@@ -246,8 +230,6 @@ const panelId = computed(() => `project-panel-${props.number}`)
   }
 
   .project__panel {
-    grid-template-columns: 1fr;
-    gap: 24px;
     padding-left: 0;
   }
 }

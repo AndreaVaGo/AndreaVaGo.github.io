@@ -41,7 +41,7 @@ test('takes you to the projects from the hero button', async ({ page }) => {
   ).toBeInViewport()
 })
 
-test('shows a project screenshot after opening it', async ({ page }) => {
+test('brings the chosen project to the front of the fan', async ({ page }) => {
   await page.goto('/')
 
   await menu(page).getByRole('link', { name: 'Proyectos' }).click()
@@ -50,11 +50,15 @@ test('shows a project screenshot after opening it', async ({ page }) => {
     page.getByRole('heading', { level: 2, name: 'Lo que he construido' }),
   ).toBeInViewport()
 
-  // The hero also has an Acompáñame tile, so search inside the projects section
-  await page.locator('#projects').getByRole('button', { name: /Acompáñame/ }).click()
+  // Search inside the projects section (the hero has tiles with project names)
+  await page.locator('#projects').getByRole('button', { name: /Goxu/ }).click()
 
+  await expect(page.getByRole('button', { name: 'Proyecto 2 de 3' })).toHaveAttribute(
+    'aria-current',
+    'true',
+  )
   await expect(
-    page.getByRole('img', { name: 'Captura de pantalla de la app Acompáñame' }),
+    page.getByRole('img', { name: 'Captura de pantalla de la app de restaurante Goxu' }),
   ).toBeVisible()
 })
 

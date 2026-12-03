@@ -155,8 +155,15 @@
   "projects": {
     "label": "(03) projects",
     "title": "What I've built",
-    "hint": "Hover for a preview. Click to see the details.",
+    "hint": "Pick a project to bring it to the front. Click to see the details.",
     "more": "More projects on GitHub",
+    "carousel": {
+      "label": "Screenshots of my projects",
+      "prev": "Previous project",
+      "next": "Next project",
+      "slide": "Project {n} of {total}",
+      "hint": "Drag, use the arrows or pick a project from the list."
+    },
     "items": [
       {
         "name": "Acompáñame",

@@ -257,6 +257,31 @@
       }
     ]
   },
+  "skills": {
+    "label": "(04) bootcamp",
+    "title": "Lo que aprendí en 850 horas",
+    "intro": "Bootcamp de Desarrollo Web Full Stack en Factoría F5. Pasa el ratón por el dock: las que llevan un punto están en mi proyecto final.",
+    "dockLabel": "Tecnologías del bootcamp",
+    "usedNote": "en mi proyecto final",
+    "tips": {
+      "html": "HTML · estructura semántica",
+      "css": "CSS y Sass · Flexbox, Grid, BEM",
+      "js": "JavaScript · DOM y API Fetch",
+      "ts": "TypeScript",
+      "vue": "Vue 3 · componentes y router",
+      "pinia": "Pinia · estado global",
+      "java": "Java · POO y principios SOLID",
+      "spring": "Spring Boot, Data y Security",
+      "sql": "MySQL · bases de datos",
+      "tdd": "TDD con JUnit 5 y Mockito",
+      "mvc": "MVC y arquitectura hexagonal",
+      "git": "Git y GitHub · Gitflow",
+      "docker": "Docker · contenedores",
+      "maven": "Maven · dependencias",
+      "postman": "Postman · probar APIs",
+      "terminal": "Terminal · Git Bash"
+    }
+  },
   "contact": {
     "badge": "Próxima estación",
     "title": "Tu empresa",

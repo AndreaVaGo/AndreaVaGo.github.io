@@ -24,6 +24,6 @@ describe('App', () => {
 
     await englishButton.trigger('click')
 
-    expect(wrapper.text()).toContain('Station')
+    expect(wrapper.text()).toContain('I build')
   })
 })

@@ -2,7 +2,7 @@
   "nav": {
     "label": "Main navigation",
     "about": "About me",
-    "journey": "My journey",
+    "journey": "My film",
     "projects": "Projects",
     "contact": "Contact",
     "home": "Andrea Vallina González, go to the top",
@@ -95,67 +95,62 @@
       "thanks": "Thank you for your visit!"
     }
   },
-  "journey": {
-    "eyebrow": "My journey",
-    "title": "Bootcamp map",
-    "intro": "Every station, something I learned. Every project, a stop.",
-    "transfer": "Transfer",
-    "finalLabel": "End of the line",
-    "lines": [
+  "story": {
+    "label": "(02) my_film",
+    "title": "My change, now showing",
+    "intro": "Click the ticket: the curtain opens, the lights go down and the film begins.",
+    "ticket": {
+      "room": "TICKET · SCREEN F5",
+      "film": "From the counter to code",
+      "seat": "Row 1 · Seat ♥",
+      "play": "▶ Play",
+      "stop": "■ Stop",
+      "number": "No. 2006",
+      "label": "Watch the film of my change"
+    },
+    "scenes": [
       {
-        "id": "front",
-        "name": "Frontend line",
-        "stations": [
-          {
-            "name": "HTML & CSS"
-          },
-          {
-            "name": "JavaScript",
-            "project": "DuckStore"
-          },
-          {
-            "name": "Vue & Pinia",
-            "project": "The Univers of Things"
-          }
-        ]
+        "year": "2006 · SCENE 1",
+        "icon": "counter",
+        "title": "The counter",
+        "subtitle": "12 years serving people",
+        "caption": "— How can I help you?"
       },
       {
-        "id": "data",
-        "name": "Data line",
-        "stations": [
-          {
-            "name": "SQL & databases"
-          },
-          {
-            "name": "Docker"
-          }
-        ]
+        "year": "2019 · SCENE 2",
+        "icon": "terminal",
+        "title": "First command",
+        "subtitle": "IT systems and networks · IES Bernaldo de Quirós",
+        "caption": "— What if this is my thing?"
       },
       {
-        "id": "back",
-        "name": "Backend line",
-        "stations": [
-          {
-            "name": "Java 21"
-          },
-          {
-            "name": "TDD · JUnit 5",
-            "project": "Kata RPG"
-          },
-          {
-            "name": "Spring Boot",
-            "project": "Goxu"
-          },
-          {
-            "name": "Spring Security"
-          },
-          {
-            "name": "Acompáñame",
-            "final": true
-          }
-        ]
+        "year": "2021 · SCENE 3",
+        "icon": "browser",
+        "title": "My first website",
+        "subtitle": "Web development (DAW) · IES Doctor Fleming",
+        "caption": "— This is no longer a hobby."
+      },
+      {
+        "year": "2023 · SCENE 4",
+        "icon": "team",
+        "title": "First internship",
+        "subtitle": "Full stack developer · Empatiza Consulting",
+        "caption": "— From the classroom to a real team."
+      },
+      {
+        "year": "2026 · SCENE 5",
+        "icon": "clock",
+        "title": "850 hours",
+        "subtitle": "Full Stack bootcamp · Factoría F5",
+        "caption": "— Red test. Green test. Again."
       }
-    ]
+    ],
+    "final": {
+      "year": "TODAY",
+      "title": "Full Stack Developer",
+      "subtitleStart": "The end. Or rather: ",
+      "subtitleEnd": "to be continued…"
+    }
   },
   "projects": {
     "eyebrow": "Projects",

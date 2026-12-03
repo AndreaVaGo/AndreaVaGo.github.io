@@ -153,14 +153,16 @@
     }
   },
   "projects": {
-    "eyebrow": "Projects",
-    "title": "Featured stops",
-    "othersTitle": "Other stops",
-    "featured": [
+    "label": "(03) projects",
+    "title": "What I've built",
+    "hint": "Hover for a preview. Click to see the details.",
+    "more": "More projects on GitHub",
+    "items": [
       {
         "name": "Acompáñame",
-        "line": "back",
-        "lineLabel": "Backend line · Final",
+        "kind": "Final project · caregivers for your loved ones",
+        "meta": "Spring Boot · Vue",
+        "year": "2026",
         "image": "/images/projects/acompaname.png",
         "imageAlt": "Screenshot of the Acompáñame app",
         "badges": [
@@ -170,7 +172,14 @@
           }
         ],
         "description": "My final project: a marketplace to find caregivers who can stay with your loved ones, at the hospital or at home.",
-        "stack": ["Java 21", "Spring Boot", "Spring Security", "Vue", "MySQL", "Docker"],
+        "stack": [
+          "Java 21",
+          "Spring Boot",
+          "Spring Security",
+          "Vue",
+          "MySQL",
+          "Docker"
+        ],
         "links": [
           {
             "label": "Backend code",
@@ -184,8 +193,9 @@
       },
       {
         "name": "Goxu",
-        "line": "back",
-        "lineLabel": "Backend line",
+        "kind": "Restaurant app · team project",
+        "meta": "Spring Boot · Vue",
+        "year": "2026",
         "image": "/images/projects/goxu.png",
         "imageAlt": "Screenshot of the Goxu restaurant app",
         "badges": [
@@ -195,7 +205,11 @@
           }
         ],
         "description": "Restaurant app built as a team. My part: the admin and user dashboards, the product detail page and a simulated card payment.",
-        "stack": ["Spring Boot", "Vue", "MySQL"],
+        "stack": [
+          "Spring Boot",
+          "Vue",
+          "MySQL"
+        ],
         "links": [
           {
             "label": "Backend code",
@@ -208,11 +222,12 @@
         ]
       },
       {
-        "name": "The Univers of Things",
-        "line": "front",
-        "lineLabel": "Frontend line",
+        "name": "OtakuHub",
+        "kind": "Vue SPA with the Jikan API · team project",
+        "meta": "Vue · Pinia",
+        "year": "2026",
         "image": "/images/projects/the-univers-of-things.png",
-        "imageAlt": "Screenshot of The Univers of Things website",
+        "imageAlt": "Screenshot of OtakuHub website",
         "badges": [
           {
             "type": "live",
@@ -223,8 +238,12 @@
             "label": "Team project"
           }
         ],
-        "description": "Single page app built as a team with Vue, published on GitHub Pages.",
-        "stack": ["Vue", "Pinia", "Vite"],
+        "description": "Single page app built as a team with Vue and the Jikan API, published on GitHub Pages.",
+        "stack": [
+          "Vue",
+          "Pinia",
+          "Vite"
+        ],
         "links": [
           {
             "label": "Visit site",

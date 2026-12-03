@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
-import SkillsDock from '@/components/SkillsDock.vue'
-import { skillGroups } from '@/data/skills'
+import StickerLaptop from '@/components/StickerLaptop.vue'
+import { stickers } from '@/data/stickers'
 import { useLanguageStore } from '@/stores/language'
 
 const languageStore = useLanguageStore()
@@ -17,12 +17,16 @@ const skills = computed(() => languageStore.texts.skills)
       </h2>
       <p class="skills__intro">{{ skills.intro }}</p>
 
-      <SkillsDock
-        :groups="skillGroups"
+      <StickerLaptop
+        :stickers="stickers"
         :tips="skills.tips"
-        :label="skills.dockLabel"
+        :label="skills.laptopLabel"
         :used-note="skills.usedNote"
+        :move-hint="skills.moveHint"
+        :reset-label="skills.reset"
       />
+
+      <p class="skills__note">{{ skills.note }}</p>
     </div>
   </section>
 </template>
@@ -44,15 +48,16 @@ const skills = computed(() => languageStore.texts.skills)
 }
 
 .skills__intro {
-  max-width: 520px;
-  margin: 16px 0 110px;
+  max-width: 540px;
+  margin: 16px 0 56px;
   color: var(--color-muted);
   font-size: 17px;
 }
 
-@media (max-width: 768px) {
-  .skills__intro {
-    margin-bottom: 56px;
-  }
+.skills__note {
+  margin: 16px 0 0;
+  color: #bdbdbd;
+  font-family: var(--font-hand);
+  font-size: 26px;
 }
 </style>

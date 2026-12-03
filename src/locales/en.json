@@ -267,9 +267,12 @@
   "skills": {
     "label": "(04) bootcamp",
     "title": "What I learned in 850 hours",
-    "intro": "Full Stack Web Development bootcamp at Factoría F5. Hover the dock: the ones with a dot are in my final project.",
-    "dockLabel": "Bootcamp technologies",
+    "intro": "My bootcamp laptop, covered in stickers. Hover to peel them and drag them wherever you like. The ones with a ★ are in my final project.",
+    "laptopLabel": "Stickers on my laptop: bootcamp technologies",
     "usedNote": "in my final project",
+    "moveHint": "move it with the arrow keys",
+    "reset": "Put the stickers back",
+    "note": "↑ every sticker, something I learned",
     "tips": {
       "html": "HTML · semantic structure",
       "css": "CSS and Sass · Flexbox, Grid, BEM",

@@ -153,14 +153,16 @@
     }
   },
   "projects": {
-    "eyebrow": "Proyectos",
-    "title": "Paradas destacadas",
-    "othersTitle": "Otras paradas",
-    "featured": [
+    "label": "(03) proyectos",
+    "title": "Lo que he construido",
+    "hint": "Pasa el ratón para ver una vista previa. Haz clic para ver los detalles.",
+    "more": "Más proyectos en GitHub",
+    "items": [
       {
         "name": "Acompáñame",
-        "line": "back",
-        "lineLabel": "Línea Backend · Final",
+        "kind": "Proyecto final · personal cuidador para tus familiares",
+        "meta": "Spring Boot · Vue",
+        "year": "2026",
         "image": "/images/projects/acompaname.png",
         "imageAlt": "Captura de pantalla de la app Acompáñame",
         "badges": [
@@ -170,7 +172,14 @@
           }
         ],
         "description": "Mi proyecto final: un marketplace para encontrar personal cuidador que acompañe a familiares, en el hospital o en casa.",
-        "stack": ["Java 21", "Spring Boot", "Spring Security", "Vue", "MySQL", "Docker"],
+        "stack": [
+          "Java 21",
+          "Spring Boot",
+          "Spring Security",
+          "Vue",
+          "MySQL",
+          "Docker"
+        ],
         "links": [
           {
             "label": "Código backend",
@@ -184,8 +193,9 @@
       },
       {
         "name": "Goxu",
-        "line": "back",
-        "lineLabel": "Línea Backend",
+        "kind": "App de restaurante · en equipo",
+        "meta": "Spring Boot · Vue",
+        "year": "2026",
         "image": "/images/projects/goxu.png",
         "imageAlt": "Captura de pantalla de la app de restaurante Goxu",
         "badges": [
@@ -195,7 +205,11 @@
           }
         ],
         "description": "App de restaurante hecha en equipo. Mi parte: los paneles de administración y de usuario, el detalle de producto y un pago simulado con tarjeta.",
-        "stack": ["Spring Boot", "Vue", "MySQL"],
+        "stack": [
+          "Spring Boot",
+          "Vue",
+          "MySQL"
+        ],
         "links": [
           {
             "label": "Código backend",
@@ -208,11 +222,12 @@
         ]
       },
       {
-        "name": "The Univers of Things",
-        "line": "front",
-        "lineLabel": "Línea Frontend",
+        "name": "OtakuHub",
+        "kind": "SPA en Vue con la API de Jikan · en equipo",
+        "meta": "Vue · Pinia",
+        "year": "2026",
         "image": "/images/projects/the-univers-of-things.png",
-        "imageAlt": "Captura de pantalla de la web The Univers of Things",
+        "imageAlt": "Captura de pantalla de la web OtakuHub",
         "badges": [
           {
             "type": "live",
@@ -223,8 +238,12 @@
             "label": "En equipo"
           }
         ],
-        "description": "SPA hecha en equipo con Vue, publicada en GitHub Pages.",
-        "stack": ["Vue", "Pinia", "Vite"],
+        "description": "SPA hecha en equipo con Vue y la API de Jikan, publicada en GitHub Pages.",
+        "stack": [
+          "Vue",
+          "Pinia",
+          "Vite"
+        ],
         "links": [
           {
             "label": "Ver web",

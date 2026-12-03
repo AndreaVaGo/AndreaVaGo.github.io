@@ -36,16 +36,23 @@ test('takes you to the projects from the hero button', async ({ page }) => {
 
   await page.getByRole('link', { name: 'Ver proyectos' }).click()
 
-  await expect(page.getByRole('heading', { level: 2, name: 'Paradas destacadas' })).toBeInViewport()
+  await expect(
+    page.getByRole('heading', { level: 2, name: 'Lo que he construido' }),
+  ).toBeInViewport()
 })
 
-test('shows the featured projects from the menu', async ({ page }) => {
+test('shows a project screenshot after opening it', async ({ page }) => {
   await page.goto('/')
 
   await menu(page).getByRole('link', { name: 'Proyectos' }).click()
 
-  await expect(page.getByRole('heading', { level: 2, name: 'Paradas destacadas' })).toBeInViewport()
-  await expect(page.getByRole('heading', { level: 3, name: 'Acompáñame' })).toBeVisible()
+  await expect(
+    page.getByRole('heading', { level: 2, name: 'Lo que he construido' }),
+  ).toBeInViewport()
+
+  // The hero also has an Acompáñame tile, so search inside the projects section
+  await page.locator('#projects').getByRole('button', { name: /Acompáñame/ }).click()
+
   await expect(
     page.getByRole('img', { name: 'Captura de pantalla de la app Acompáñame' }),
   ).toBeVisible()

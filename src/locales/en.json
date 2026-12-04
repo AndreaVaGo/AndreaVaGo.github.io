@@ -27,7 +27,7 @@
     "textStart": "I spent 12 years behind a shop counter learning the most important thing about any product: ",
     "textHighlight": "understanding the people who use it",
     "textEnd": ". Scratch the receipt to see what was underneath.",
-    "paragraph2": "Then I studied web development (DAW), did an internship as a developer and completed the Full Stack bootcamp at Factoría F5. Today I build apps with Java, Spring Boot and Vue, writing the tests first.",
+    "paragraph2": "Then I studied two vocational degrees, IT Systems and Networks (SMR) and Web Application Development (DAW), did an internship as a developer and completed the Full Stack bootcamp at Factoría F5. Today I build apps with Java, Spring Boot and Vue, writing the tests first.",
     "stats": [
       {
         "value": 12,
@@ -107,14 +107,14 @@
         "year": "2019 · SCENE 2",
         "icon": "terminal",
         "title": "First command",
-        "subtitle": "IT systems and networks · IES Bernaldo de Quirós",
+        "subtitle": "Vocational degree in IT Systems and Networks · IES Bernaldo de Quirós",
         "caption": "— What if this is my thing?"
       },
       {
         "year": "2021 · SCENE 3",
         "icon": "browser",
         "title": "My first website",
-        "subtitle": "Web development (DAW) · IES Doctor Fleming",
+        "subtitle": "Higher vocational degree in Web Application Development · IES Doctor Fleming",
         "caption": "— This is no longer a hobby."
       },
       {

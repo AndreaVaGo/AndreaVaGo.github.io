@@ -31,7 +31,7 @@ defineProps({
 
 .signature__svg {
   width: 100%;
-  max-width: 680px;
+  max-width: 980px;
   height: auto;
   overflow: visible;
 }

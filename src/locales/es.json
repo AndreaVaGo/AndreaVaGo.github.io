@@ -274,13 +274,22 @@
     }
   },
   "contact": {
-    "badge": "Próxima estación",
-    "title": "Tu empresa",
-    "intro": "Busco mi primera oportunidad como desarrolladora full stack. ¿Hablamos?",
-    "cv": "Descargar CV"
+    "label": "(05) contacto",
+    "title": "¿Hablamos?",
+    "intro": "Busco mi primera oportunidad como desarrolladora full stack. Escríbeme por LinkedIn o echa un vistazo a mi código en GitHub.",
+    "copier": {
+      "label": "Fotocopiadora para copiar el enlace de mi LinkedIn",
+      "slip": "linkedin.com/in/andrea-vallina-gonzalez",
+      "button": "Copiar mi LinkedIn",
+      "idle": "LISTA",
+      "copying": "COPIANDO…",
+      "copied": "¡COPIADO! ✓",
+      "error": "COPIA A MANO",
+      "hint": "Pulsa el botón y te llevas una copia de mi LinkedIn en el portapapeles."
+    }
   },
   "footer": {
-    "tests": "Este portafolio pasa 37 tests",
+    "tests": "+60 tests en verde",
     "madeWith": "Hecho con Vue, Pinia y mucho CSS"
   }
 }

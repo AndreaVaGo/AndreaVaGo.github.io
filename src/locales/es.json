@@ -155,15 +155,9 @@
   "projects": {
     "label": "(03) proyectos",
     "title": "Lo que he construido",
-    "hint": "Elige un proyecto para verlo en el abanico. Haz clic para ver los detalles.",
+    "hint": "Mis proyectos, recién revelados y colgados a secar. Haz clic en una foto para descolgarla y ver los detalles.",
+    "lineLabel": "Fotos de mis proyectos colgadas en una cuerda",
     "more": "Más proyectos en GitHub",
-    "carousel": {
-      "label": "Capturas de mis proyectos",
-      "prev": "Proyecto anterior",
-      "next": "Proyecto siguiente",
-      "slide": "Proyecto {n} de {total}",
-      "hint": "Arrastra, usa las flechas o elige un proyecto de la lista."
-    },
     "items": [
       {
         "name": "Acompáñame",

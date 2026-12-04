@@ -27,7 +27,7 @@
     "textStart": "Pasé 12 años detrás de un mostrador aprendiendo lo más importante de cualquier producto: ",
     "textHighlight": "entender a quien lo usa",
     "textEnd": ". Rasca el tique y verás qué había debajo.",
-    "paragraph2": "Después estudié DAW, hice prácticas como desarrolladora y completé el bootcamp Full Stack de Factoría F5. Hoy construyo apps con Java, Spring Boot y Vue, escribiendo primero los tests.",
+    "paragraph2": "Después estudié el FP de Grado Medio en Sistemas Microinformáticos y Redes y el de Grado Superior en Desarrollo de Aplicaciones Web (DAW), hice prácticas como desarrolladora y completé el bootcamp Full Stack de Factoría F5. Hoy construyo apps con Java, Spring Boot y Vue, escribiendo primero los tests.",
     "stats": [
       {
         "value": 12,
@@ -107,14 +107,14 @@
         "year": "2019 · ESCENA 2",
         "icon": "terminal",
         "title": "Primer comando",
-        "subtitle": "SMR · IES Bernaldo de Quirós",
+        "subtitle": "FP Grado Medio en Sistemas Microinformáticos y Redes · IES Bernaldo de Quirós",
         "caption": "— ¿Y si esto es lo mío?"
       },
       {
         "year": "2021 · ESCENA 3",
         "icon": "browser",
         "title": "Mi primera web",
-        "subtitle": "DAW · IES Doctor Fleming",
+        "subtitle": "FP Grado Superior en Desarrollo de Aplicaciones Web · IES Doctor Fleming",
         "caption": "— Esto ya no es un hobby."
       },
       {

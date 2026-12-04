@@ -19,21 +19,21 @@ defineProps({
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 7px 14px 7px 12px;
+  gap: 12px;
+  padding: 9px 18px 9px 15px;
   border: 1px solid #1f3b2e;
   border-radius: var(--radius-pill);
   background-color: #0c1712;
   color: #c9efd9;
-  font-size: 13px;
+  font-size: 15px;
   white-space: nowrap;
 }
 
 /* Green dot that "breathes", like an online status */
 .badge__dot {
   position: relative;
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background-color: var(--color-success);
   box-shadow: 0 0 10px var(--color-success);

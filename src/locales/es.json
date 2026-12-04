@@ -18,20 +18,7 @@
       "con los tests primero"
     ],
     "ctaProjects": "Ver proyectos",
-    "ctaContact": "Contacto",
-    "tilesLabel": "Tecnologías y proyectos",
-    "tiles": {
-      "java": "Java 21 · el backend de mis proyectos",
-      "spring": "Spring Boot · APIs REST, DTOs y Security",
-      "vue": "Vue 3 · interfaces, y este portafolio",
-      "pinia": "Pinia · el estado global (¡el botón ES/EN!)",
-      "sql": "MySQL · bases de datos relacionales",
-      "docker": "Docker · la BBDD en contenedores",
-      "junit": "JUnit 5 · TDD: primero el test",
-      "acompaname": "Acompáñame · mi proyecto final",
-      "git": "Git · Gitflow y Pull Requests",
-      "otakuhub": "OtakuHub · SPA en Vue, en equipo"
-    }
+    "ctaContact": "Contacto"
   },
   "about": {
     "label": "(01) sobre_mí",

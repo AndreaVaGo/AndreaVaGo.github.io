@@ -18,19 +18,10 @@
   --color-success: #3ddc97;
   --color-danger: #ff6b81;
 
-  /* Old names, still used by the metro components (removed in a later step) */
-  --line-front: var(--color-accent);
-  --line-data: #0e8c7a;
-  --line-back: #5a12c7;
-  --color-pink-light: var(--color-accent);
-  --color-on-dark: var(--color-ink);
-  --color-on-dark-soft: var(--color-ink-soft);
-
   /* Typography */
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --font-hand: 'Caveat', cursive;
-  --font-display: var(--font-sans);
 
   /* Shapes */
   --radius-sm: 10px;

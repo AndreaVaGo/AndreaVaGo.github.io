@@ -16,7 +16,7 @@ const links = [
 <template>
   <header class="header">
     <a href="#" class="header__logo" :aria-label="languageStore.texts.nav.home">
-      AV<span class="header__dot">.</span>
+      AVG<span class="header__dot">.</span>
     </a>
 
     <ActivityBadge :label="languageStore.texts.nav.status" />
@@ -36,13 +36,14 @@ const links = [
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px 30px;
-  min-height: 48px;
-  font-size: 14px;
+  gap: 16px 36px;
+  min-height: 56px;
+  font-size: 17px;
 }
 
 .header__logo {
-  font-weight: 700;
+  font-size: 24px;
+  font-weight: 800;
   letter-spacing: -0.02em;
   text-decoration: none;
 }
@@ -53,12 +54,13 @@ const links = [
 
 .header__nav {
   display: flex;
-  gap: 30px;
+  gap: 36px;
   margin-left: auto;
 }
 
 .header__link {
   color: var(--color-muted);
+  white-space: nowrap;
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -70,6 +72,8 @@ const links = [
 @media (max-width: 768px) {
   .header {
     justify-content: space-between;
+    gap: 14px 12px;
+    font-size: 15px;
   }
 
   .header__nav {

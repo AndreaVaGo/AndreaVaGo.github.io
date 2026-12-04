@@ -1,4 +1,5 @@
 <script setup>
+import ActivityBadge from '@/components/ActivityBadge.vue'
 import LanguageSwitch from '@/components/LanguageSwitch.vue'
 import { useLanguageStore } from '@/stores/language'
 
@@ -6,7 +7,7 @@ const languageStore = useLanguageStore()
 
 const links = [
   { href: '#about', key: 'about' },
-  { href: '#journey', key: 'journey' },
+  { href: '#story', key: 'journey' },
   { href: '#projects', key: 'projects' },
   { href: '#contact', key: 'contact' },
 ]
@@ -14,10 +15,11 @@ const links = [
 
 <template>
   <header class="header">
-    <a href="#" class="header__logo">
-      <span class="header__badge">AV</span>
-      Andrea Vallina González
+    <a href="#" class="header__logo" :aria-label="languageStore.texts.nav.home">
+      AVG<span class="header__dot">.</span>
     </a>
+
+    <ActivityBadge :label="languageStore.texts.nav.status" />
 
     <nav class="header__nav" :aria-label="languageStore.texts.nav.label">
       <a v-for="link in links" :key="link.key" :href="link.href" class="header__link">
@@ -34,56 +36,50 @@ const links = [
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 20px 28px;
+  gap: 16px 36px;
+  min-height: 56px;
+  font-size: 17px;
 }
 
 .header__logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 900;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
   text-decoration: none;
 }
 
-.header__badge {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background-color: var(--color-ink);
-  color: var(--color-on-dark);
-  font-size: 13px;
+.header__dot {
+  color: var(--color-accent);
 }
 
 .header__nav {
-  flex: 1;
   display: flex;
-  gap: 28px;
-  margin-left: 24px;
+  gap: 36px;
+  margin-left: auto;
 }
 
 .header__link {
-  font-size: 15px;
-  font-weight: 600;
   color: var(--color-muted);
+  white-space: nowrap;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .header__link:hover {
-  color: var(--line-front);
+  color: var(--color-ink);
 }
 
 @media (max-width: 768px) {
   .header {
     justify-content: space-between;
+    gap: 14px 12px;
+    font-size: 15px;
   }
 
   .header__nav {
     order: 3;
     flex-basis: 100%;
-    gap: 18px;
+    gap: 20px;
     margin-left: 0;
     overflow-x: auto;
   }

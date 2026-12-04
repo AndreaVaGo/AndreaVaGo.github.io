@@ -11,7 +11,7 @@ describe('language store', () => {
     const store = useLanguageStore()
 
     expect(store.lang).toBe('es')
-    expect(store.texts.hero.station).toBe('Estación')
+    expect(store.texts.hero.build).toBe('Construyo')
   })
 
   it('switches to english', () => {
@@ -20,7 +20,7 @@ describe('language store', () => {
     store.setLanguage('en')
 
     expect(store.lang).toBe('en')
-    expect(store.texts.hero.station).toBe('Station')
+    expect(store.texts.hero.build).toBe('I build')
   })
 
   it('updates the html lang attribute', () => {

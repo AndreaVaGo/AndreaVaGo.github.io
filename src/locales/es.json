@@ -2,126 +2,155 @@
   "nav": {
     "label": "Navegación principal",
     "about": "Sobre mí",
-    "journey": "Mi viaje",
+    "journey": "Mi película",
     "projects": "Proyectos",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "home": "Andrea Vallina González, ir al inicio",
+    "status": "Open to work"
   },
   "hero": {
-    "station": "Estación",
-    "intro": "Este es el trayecto que me llevó del mostrador al código. Sube, que te enseño cada parada.",
-    "ctaJourney": "Subir al tren",
-    "ctaCv": "Descargar CV"
+    "hello": "Hola, soy",
+    "build": "Construyo",
+    "roles": [
+      "apps web completas",
+      "APIs REST con Spring Boot",
+      "interfaces con Vue",
+      "con los tests primero"
+    ],
+    "ctaProjects": "Ver proyectos",
+    "ctaContact": "Contacto"
   },
   "about": {
-    "eyebrow": "Sobre mí",
-    "titleLine1": "Mi billete:",
-    "titleLine2": "solo de ida.",
-    "paragraph1": "Trabajé 12 años de cara al público y aprendí lo más importante de un producto: entender a quien lo usa. Después estudié DAW, hice prácticas como desarrolladora y completé el bootcamp Full Stack de Factoría F5.",
-    "paragraph2": "Hoy construyo apps con Java, Spring Boot y Vue, escribiendo primero los tests."
-  },
-  "ticket": {
-    "label": "Mi billete de metro",
-    "type": "Metro · Billete sencillo",
-    "number": "Nº 2006–2026",
-    "stamp": "Validado",
-    "fields": [
+    "label": "(01) sobre_mí",
+    "titleLine1": "Del mostrador",
+    "titleLine2": "al código",
+    "textStart": "Pasé 12 años detrás de un mostrador aprendiendo lo más importante de cualquier producto: ",
+    "textHighlight": "entender a quien lo usa",
+    "textEnd": ". Rasca el tique y verás qué había debajo.",
+    "paragraph2": "Después estudié DAW, hice prácticas como desarrolladora y completé el bootcamp Full Stack de Factoría F5. Hoy construyo apps con Java, Spring Boot y Vue, escribiendo primero los tests.",
+    "stats": [
       {
-        "label": "Origen",
-        "value": "Atención al cliente · 2006"
+        "value": 12,
+        "prefix": "",
+        "suffix": "",
+        "label": "años de cara al público"
       },
       {
-        "label": "Destino",
-        "value": "Full Stack Developer"
+        "value": 850,
+        "prefix": "",
+        "suffix": "h",
+        "label": "de bootcamp certificado"
       },
       {
-        "label": "Vía",
-        "value": "DAW + Factoría F5"
-      },
-      {
-        "label": "Tarifa",
-        "value": "Curiosidad ilimitada"
-      },
-      {
-        "label": "Validez",
-        "value": "Solo ida, sin vuelta"
-      },
-      {
-        "label": "Pasajera",
-        "value": "Andrea Vallina González"
+        "value": 50,
+        "prefix": "+",
+        "suffix": "✓",
+        "label": "tests en verde en esta web"
       }
-    ]
+    ],
+    "scratchHint": "Pasa el ratón (o el dedo) para rascar el tique",
+    "scratchReveal": "Rascar todo",
+    "codeComment": "// Esto siempre estuvo debajo",
+    "receipt": {
+      "label": "Tique de la tienda",
+      "shop": "TIENDA · TIQUE N.º 2006",
+      "served": "Atendido por: Andrea",
+      "items": [
+        {
+          "name": "Atención al cliente",
+          "value": "12 años"
+        },
+        {
+          "name": "Escuchar de verdad",
+          "value": "x ∞"
+        },
+        {
+          "name": "Resolver problemas",
+          "value": "a diario"
+        },
+        {
+          "name": "Paciencia",
+          "value": "de sobra"
+        },
+        {
+          "name": "Trabajo en equipo",
+          "value": "incluido"
+        }
+      ],
+      "totalLabel": "TOTAL",
+      "total": "Saber de personas",
+      "thanks": "¡Gracias por su visita!"
+    }
   },
-  "journey": {
-    "eyebrow": "Mi viaje",
-    "title": "Plano del bootcamp",
-    "intro": "Cada estación, algo que aprendí. Cada proyecto, una parada.",
-    "transfer": "Transbordo",
-    "finalLabel": "Final de trayecto",
-    "lines": [
+  "story": {
+    "label": "(02) mi_película",
+    "title": "Mi cambio, en cartelera",
+    "intro": "Haz clic en la entrada: se abre el telón, se apagan las luces y empieza la película.",
+    "ticket": {
+      "room": "ENTRADA · SALA F5",
+      "film": "Del mostrador al código",
+      "seat": "Fila 1 · Butaca ♥",
+      "play": "▶ Ver",
+      "stop": "■ Parar",
+      "number": "N.º 2006",
+      "label": "Ver la película de mi cambio"
+    },
+    "scenes": [
       {
-        "id": "front",
-        "name": "Línea Frontend",
-        "stations": [
-          {
-            "name": "HTML y CSS"
-          },
-          {
-            "name": "JavaScript",
-            "project": "DuckStore"
-          },
-          {
-            "name": "Vue y Pinia",
-            "project": "The Univers of Things"
-          }
-        ]
+        "year": "2006 · ESCENA 1",
+        "icon": "counter",
+        "title": "El mostrador",
+        "subtitle": "12 años atendiendo a personas",
+        "caption": "— ¿En qué puedo ayudarle?"
       },
       {
-        "id": "data",
-        "name": "Línea Datos",
-        "stations": [
-          {
-            "name": "SQL y BBDD"
-          },
-          {
-            "name": "Docker"
-          }
-        ]
+        "year": "2019 · ESCENA 2",
+        "icon": "terminal",
+        "title": "Primer comando",
+        "subtitle": "SMR · IES Bernaldo de Quirós",
+        "caption": "— ¿Y si esto es lo mío?"
       },
       {
-        "id": "back",
-        "name": "Línea Backend",
-        "stations": [
-          {
-            "name": "Java 21"
-          },
-          {
-            "name": "TDD · JUnit 5",
-            "project": "Kata RPG"
-          },
-          {
-            "name": "Spring Boot",
-            "project": "Goxu"
-          },
-          {
-            "name": "Spring Security"
-          },
-          {
-            "name": "Acompáñame",
-            "final": true
-          }
-        ]
+        "year": "2021 · ESCENA 3",
+        "icon": "browser",
+        "title": "Mi primera web",
+        "subtitle": "DAW · IES Doctor Fleming",
+        "caption": "— Esto ya no es un hobby."
+      },
+      {
+        "year": "2023 · ESCENA 4",
+        "icon": "team",
+        "title": "Primeras prácticas",
+        "subtitle": "Desarrolladora full stack · Empatiza Consulting",
+        "caption": "— Del aula a un equipo de verdad."
+      },
+      {
+        "year": "2026 · ESCENA 5",
+        "icon": "clock",
+        "title": "850 horas",
+        "subtitle": "Bootcamp Full Stack · Factoría F5",
+        "caption": "— Test en rojo. Test en verde. Otra vez."
       }
-    ]
+    ],
+    "final": {
+      "year": "HOY",
+      "title": "Full Stack Developer",
+      "subtitleStart": "Fin. O mejor dicho: ",
+      "subtitleEnd": "continuará…"
+    }
   },
   "projects": {
-    "eyebrow": "Proyectos",
-    "title": "Paradas destacadas",
-    "othersTitle": "Otras paradas",
-    "featured": [
+    "label": "(03) proyectos",
+    "title": "Lo que he construido",
+    "hint": "Mis proyectos, recién revelados y colgados a secar. Haz clic en una foto para descolgarla y ver los detalles.",
+    "lineLabel": "Fotos de mis proyectos colgadas en una cuerda",
+    "more": "Más proyectos en GitHub",
+    "items": [
       {
         "name": "Acompáñame",
-        "line": "back",
-        "lineLabel": "Línea Backend · Final",
+        "kind": "Proyecto final · personal cuidador para tus familiares",
+        "meta": "Spring Boot · Vue",
+        "year": "2026",
         "image": "/images/projects/acompaname.png",
         "imageAlt": "Captura de pantalla de la app Acompáñame",
         "badges": [
@@ -131,7 +160,14 @@
           }
         ],
         "description": "Mi proyecto final: un marketplace para encontrar personal cuidador que acompañe a familiares, en el hospital o en casa.",
-        "stack": ["Java 21", "Spring Boot", "Spring Security", "Vue", "MySQL", "Docker"],
+        "stack": [
+          "Java 21",
+          "Spring Boot",
+          "Spring Security",
+          "Vue",
+          "MySQL",
+          "Docker"
+        ],
         "links": [
           {
             "label": "Código backend",
@@ -145,8 +181,9 @@
       },
       {
         "name": "Goxu",
-        "line": "back",
-        "lineLabel": "Línea Backend",
+        "kind": "App de restaurante · en equipo",
+        "meta": "Spring Boot · Vue",
+        "year": "2026",
         "image": "/images/projects/goxu.png",
         "imageAlt": "Captura de pantalla de la app de restaurante Goxu",
         "badges": [
@@ -156,7 +193,11 @@
           }
         ],
         "description": "App de restaurante hecha en equipo. Mi parte: los paneles de administración y de usuario, el detalle de producto y un pago simulado con tarjeta.",
-        "stack": ["Spring Boot", "Vue", "MySQL"],
+        "stack": [
+          "Spring Boot",
+          "Vue",
+          "MySQL"
+        ],
         "links": [
           {
             "label": "Código backend",
@@ -169,11 +210,12 @@
         ]
       },
       {
-        "name": "The Univers of Things",
-        "line": "front",
-        "lineLabel": "Línea Frontend",
+        "name": "OtakuHub",
+        "kind": "SPA en Vue con la API de Jikan · en equipo",
+        "meta": "Vue · Pinia",
+        "year": "2026",
         "image": "/images/projects/the-univers-of-things.png",
-        "imageAlt": "Captura de pantalla de la web The Univers of Things",
+        "imageAlt": "Captura de pantalla de la web OtakuHub",
         "badges": [
           {
             "type": "live",
@@ -184,8 +226,12 @@
             "label": "En equipo"
           }
         ],
-        "description": "SPA hecha en equipo con Vue, publicada en GitHub Pages.",
-        "stack": ["Vue", "Pinia", "Vite"],
+        "description": "SPA hecha en equipo con Vue y la API de Jikan, publicada en GitHub Pages.",
+        "stack": [
+          "Vue",
+          "Pinia",
+          "Vite"
+        ],
         "links": [
           {
             "label": "Ver web",
@@ -199,14 +245,55 @@
       }
     ]
   },
+  "skills": {
+    "label": "(04) bootcamp",
+    "title": "Lo que aprendí en 850 horas",
+    "intro": "Mi portátil del bootcamp, lleno de pegatinas. Pasa el ratón para despegarlas y arrástralas a donde quieras. Las de la ★ están en mi proyecto final.",
+    "laptopLabel": "Pegatinas de mi portátil: tecnologías del bootcamp",
+    "usedNote": "en mi proyecto final",
+    "moveHint": "muévela con las flechas",
+    "reset": "Recolocar pegatinas",
+    "note": "↑ cada pegatina, algo que aprendí",
+    "tips": {
+      "html": "HTML · estructura semántica",
+      "css": "CSS y Sass · Flexbox, Grid, BEM",
+      "js": "JavaScript · DOM y API Fetch",
+      "ts": "TypeScript",
+      "vue": "Vue 3 · componentes y router",
+      "pinia": "Pinia · estado global",
+      "java": "Java · POO y principios SOLID",
+      "spring": "Spring Boot, Data y Security",
+      "sql": "MySQL · bases de datos",
+      "tdd": "TDD con JUnit 5 y Mockito",
+      "mvc": "MVC y arquitectura hexagonal",
+      "git": "Git y GitHub · Gitflow",
+      "docker": "Docker · contenedores",
+      "maven": "Maven · dependencias",
+      "postman": "Postman · probar APIs",
+      "terminal": "Terminal · Git Bash",
+      "me": "Andrea Vallina González · la dueña de este portátil",
+      "heart": "Acompáñame · el proyecto que más quiero",
+      "shrug": "Cuando el test pasa y no sabes por qué",
+      "undo": "Ctrl + Z · mi superpoder favorito"
+    }
+  },
   "contact": {
-    "badge": "Próxima estación",
-    "title": "Tu empresa",
-    "intro": "Busco mi primera oportunidad como desarrolladora full stack. ¿Hablamos?",
-    "cv": "Descargar CV"
+    "label": "(05) contacto",
+    "title": "¿Hablamos?",
+    "intro": "Busco mi primera oportunidad como desarrolladora full stack. Escríbeme por LinkedIn o echa un vistazo a mi código en GitHub.",
+    "copier": {
+      "label": "Fotocopiadora para copiar el enlace de mi LinkedIn",
+      "slip": "linkedin.com/in/andrea-vallina-gonzalez",
+      "button": "Copiar mi LinkedIn",
+      "idle": "LISTA",
+      "copying": "COPIANDO…",
+      "copied": "¡COPIADO! ✓",
+      "error": "COPIA A MANO",
+      "hint": "Pulsa el botón y te llevas una copia de mi LinkedIn en el portapapeles."
+    }
   },
   "footer": {
-    "tests": "Este portafolio pasa 37 tests",
+    "tests": "+60 tests en verde",
     "madeWith": "Hecho con Vue, Pinia y mucho CSS"
   }
 }

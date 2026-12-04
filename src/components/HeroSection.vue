@@ -1,10 +1,8 @@
 <script setup>
 import { computed } from 'vue'
 import { useLanguageStore } from '@/stores/language'
-import { heroTiles } from '@/data/heroTiles'
 import HeroSignature from '@/components/HeroSignature.vue'
 import WordRoll from '@/components/WordRoll.vue'
-import FloatingTile from '@/components/FloatingTile.vue'
 import TacticalLink from '@/components/TacticalLink.vue'
 
 defineProps({
@@ -14,25 +12,6 @@ defineProps({
 
 const languageStore = useLanguageStore()
 const hero = computed(() => languageStore.texts.hero)
-
-function slotStyle(tile, index) {
-  return {
-    left: `${tile.x}%`,
-    top: `${tile.y}%`,
-    '--from-x': `${tile.fromX}px`,
-    '--from-y': `${tile.fromY}px`,
-    '--delay': `${index * 0.06}s`,
-  }
-}
-
-function driftStyle(tile) {
-  return {
-    '--dx': `${tile.drift[0]}px`,
-    '--dy': `${tile.drift[1]}px`,
-    '--r': `${tile.rotate}deg`,
-    '--time': `${tile.time}s`,
-  }
-}
 </script>
 
 <template>
@@ -52,35 +31,6 @@ function driftStyle(tile) {
         <TacticalLink href="#contact">{{ hero.ctaContact }}</TacticalLink>
       </div>
     </div>
-
-    <ul class="hero__tiles" :aria-label="hero.tilesLabel">
-      <li
-        v-for="(tile, index) in heroTiles"
-        :key="tile.id"
-        class="hero__slot"
-        :style="slotStyle(tile, index)"
-      >
-        <div class="hero__drift" :style="driftStyle(tile)">
-          <FloatingTile
-            :label="tile.label"
-            :chip="hero.tiles[tile.id]"
-            :color="tile.color"
-            :text-color="tile.textColor"
-            :chip-side="tile.x > 50 ? 'left' : 'right'"
-          >
-            <svg
-              v-if="tile.id === 'acompaname'"
-              class="hero__heart"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
-            </svg>
-            <template v-else>{{ tile.text }}</template>
-          </FloatingTile>
-        </div>
-      </li>
-    </ul>
   </section>
 </template>
 
@@ -89,7 +39,7 @@ function driftStyle(tile) {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 760px;
+  min-height: 680px;
 }
 
 /* Name, rotating words and buttons, in the middle */
@@ -144,38 +94,6 @@ function driftStyle(tile) {
   animation: up 0.7s var(--ease-out) var(--delay, 0s) both;
 }
 
-/* Floating tiles */
-.hero__tiles {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.hero__slot {
-  position: absolute;
-  opacity: 0;
-}
-
-.hero--ready .hero__slot {
-  animation: enter 0.9s var(--ease-bounce) calc(0.2s + var(--delay)) both;
-}
-
-.hero__drift {
-  animation: float var(--time) ease-in-out 1.5s infinite;
-}
-
-.hero__heart {
-  width: 28px;
-  height: 28px;
-  fill: none;
-  stroke: #ffffff;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 @keyframes up {
   from {
     opacity: 0;
@@ -187,37 +105,11 @@ function driftStyle(tile) {
   }
 }
 
-/* Tiles fly in from the center */
-@keyframes enter {
-  from {
-    opacity: 0;
-    transform: translate(var(--from-x), var(--from-y)) scale(0.2);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translate(0, 0) rotate(var(--r));
-  }
-  50% {
-    transform: translate(var(--dx), var(--dy)) rotate(calc(var(--r) * -1));
-  }
-}
-
-/* Tablets and phones: no room for the tiles */
+/* Tablets and phones */
 @media (max-width: 900px) {
   .hero {
     min-height: auto;
     padding: 96px 0 64px;
-  }
-
-  .hero__tiles {
-    display: none;
   }
 
   .hero__build {

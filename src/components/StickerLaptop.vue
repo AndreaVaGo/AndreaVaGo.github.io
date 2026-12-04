@@ -118,7 +118,7 @@ function stickerLabel(sticker) {
   width: 100%;
 }
 
-/* Laptop lid: dark aluminium with a logo in the middle */
+/* Laptop lid: silver aluminium */
 .laptop__lid {
   position: relative;
   width: min(980px, 100%);
@@ -126,33 +126,21 @@ function stickerLabel(sticker) {
   margin: 0;
   padding: 0;
   border-radius: 28px 28px 10px 10px;
-  background: linear-gradient(160deg, #2b2b2f, #1a1a1d 55%, #141416);
+  background: linear-gradient(160deg, #eceef1, #cfd1d6 55%, #b7b9c0);
   box-shadow:
-    inset 0 1px 0 #3a3a3f,
-    0 40px 80px rgba(0, 0, 0, 0.6);
+    inset 0 1px 0 #ffffff,
+    inset 0 -2px 0 #9fa1a8,
+    0 40px 80px rgba(0, 0, 0, 0.7);
   list-style: none;
   /* Sizes inside are relative to the lid width (cqw) */
   container-type: inline-size;
-}
-
-.laptop__lid::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 7cqw;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, #232326, #1b1b1e);
-  box-shadow: inset 0 1px 0 #333333;
-  transform: translate(-50%, -50%);
 }
 
 .laptop__base {
   width: min(1060px, 100% + 40px);
   height: 18px;
   border-radius: 2px 2px 18px 18px;
-  background: linear-gradient(#2c2c2f, #161618);
+  background: linear-gradient(#d6d8dc, #8f9198);
 }
 
 .laptop__reset {
@@ -191,6 +179,8 @@ function stickerLabel(sticker) {
   background: none;
   cursor: grab;
   touch-action: none;
+  /* drop-shadow follows the sticker shape (box-shadow would show a square) */
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.25)) drop-shadow(0 8px 10px rgba(0, 0, 0, 0.25));
   transform: rotate(var(--rotate));
   transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.2, 1.3);
 }
@@ -219,9 +209,6 @@ function stickerLabel(sticker) {
   font-size: max(10px, 1.85cqw);
   font-weight: 700;
   white-space: nowrap;
-  box-shadow:
-    0 3px 0 rgba(0, 0, 0, 0.35),
-    0 10px 18px rgba(0, 0, 0, 0.35);
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
   transition: clip-path 0.35s ease;
 }

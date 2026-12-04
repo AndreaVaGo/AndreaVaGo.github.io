@@ -274,13 +274,22 @@
     }
   },
   "contact": {
-    "badge": "Next station",
-    "title": "Your company",
-    "intro": "I'm looking for my first job as a full stack developer. Shall we talk?",
-    "cv": "Download CV"
+    "label": "(05) contact",
+    "title": "Shall we talk?",
+    "intro": "I'm looking for my first job as a full stack developer. Message me on LinkedIn or take a look at my code on GitHub.",
+    "copier": {
+      "label": "Photocopier that copies my LinkedIn link",
+      "slip": "linkedin.com/in/andrea-vallina-gonzalez",
+      "button": "Copy my LinkedIn",
+      "idle": "READY",
+      "copying": "COPYING…",
+      "copied": "COPIED! ✓",
+      "error": "COPY BY HAND",
+      "hint": "Press the button and take a copy of my LinkedIn to your clipboard."
+    }
   },
   "footer": {
-    "tests": "This portfolio passes 37 tests",
+    "tests": "+60 passing tests",
     "madeWith": "Made with Vue, Pinia and lots of CSS"
   }
 }

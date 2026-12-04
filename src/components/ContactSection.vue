@@ -1,147 +1,188 @@
 <script setup>
+import { computed } from 'vue'
+import PhotoCopier from '@/components/PhotoCopier.vue'
+import TacticalLink from '@/components/TacticalLink.vue'
 import { useLanguageStore } from '@/stores/language'
 
 const languageStore = useLanguageStore()
+const contact = computed(() => languageStore.texts.contact)
+const footer = computed(() => languageStore.texts.footer)
 const year = new Date().getFullYear()
 
-const links = [
-  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/andrea-vallina-gonzalez/' },
-  { label: 'GitHub', url: 'https://github.com/AndreaVaGo' },
-]
+const LINKEDIN = 'https://www.linkedin.com/in/andrea-vallina-gonzalez/'
+const GITHUB = 'https://github.com/AndreaVaGo'
+
+// Each letter of the title waves a little after the one before.
+// Letters are grouped in words, so a word never breaks in two lines.
+const words = computed(() => {
+  let index = 0
+  return contact.value.title.split(' ').map((word) =>
+    [...word].map((letter) => ({ letter, delay: `${index++ * 0.08}s` })),
+  )
+})
 </script>
 
 <template>
   <section id="contact" class="contact" aria-labelledby="contact-title">
-    <div class="container">
-      <p class="contact__badge">
-        <span aria-hidden="true">→</span>
-        {{ languageStore.texts.contact.badge }}
-      </p>
+    <div class="container contact__inner">
+      <div class="contact__text">
+        <p class="section-label">{{ contact.label }}</p>
 
-      <h2 id="contact-title" class="contact__title">
-        {{ languageStore.texts.contact.title }}<span class="contact__dot">.</span>
-      </h2>
+        <h2 id="contact-title" class="contact__title" :aria-label="contact.title">
+          <template v-for="(word, wordIndex) in words" :key="wordIndex">
+            <span class="contact__word" aria-hidden="true">
+              <span
+                v-for="(item, index) in word"
+                :key="index"
+                class="contact__letter"
+                :style="{ '--delay': item.delay }"
+                >{{ item.letter }}</span
+              >
+            </span>
+            {{ ' ' }}
+          </template>
+        </h2>
 
-      <p class="contact__intro">{{ languageStore.texts.contact.intro }}</p>
+        <p class="contact__intro">{{ contact.intro }}</p>
 
-      <div class="contact__links">
-        <a
-          v-for="(link, index) in links"
-          :key="link.label"
-          :href="link.url"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="contact__button"
-          :class="{ 'contact__button--primary': index === 0 }"
-        >
-          {{ link.label }}
-        </a>
+        <div class="contact__links">
+          <TacticalLink :href="LINKEDIN" primary external>LinkedIn ↗</TacticalLink>
+          <TacticalLink :href="GITHUB" external>GitHub ↗</TacticalLink>
+        </div>
       </div>
 
-      <footer class="contact__footer">
-        <span class="contact__check" aria-hidden="true">✓</span>
-        <span>
-          <span class="contact__tests">{{ languageStore.texts.footer.tests }}</span>
-          · {{ languageStore.texts.footer.madeWith }} · © {{ year }} Andrea Vallina González
-        </span>
-      </footer>
+      <PhotoCopier :value="LINKEDIN" :texts="contact.copier" />
     </div>
+
+    <footer class="footer">
+      <p class="footer__name" aria-hidden="true">ANDREA</p>
+      <p class="container footer__line">
+        © {{ year }} Andrea Vallina González · {{ footer.madeWith }} ·
+        <span class="footer__tests">✓ {{ footer.tests }}</span>
+      </p>
+    </footer>
   </section>
 </template>
 
 <style scoped>
 .contact {
-  padding: 96px 0 40px;
-  background-color: var(--color-ink);
-  color: var(--color-on-dark);
+  padding: 80px 0 0;
+  border-top: 1px solid var(--color-border-soft);
 }
 
-.contact__badge {
-  display: inline-flex;
+.contact__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 56px;
   align-items: center;
-  gap: 12px;
+}
+
+.contact__text .section-label {
   margin: 0;
-  padding: 14px 22px;
-  border-radius: var(--radius-sm);
-  background-color: var(--line-front);
-  font-size: 18px;
-  font-weight: 900;
 }
 
+/* Big title where every letter waves */
 .contact__title {
-  margin: 28px 0 0;
-  font-size: 84px;
-  font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+  margin: 20px 0 0;
+  font-size: clamp(52px, 8vw, 108px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
 }
 
-.contact__dot {
-  color: var(--color-pink-light);
+.contact__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.contact__letter {
+  display: inline-block;
+  animation: wave 2.4s ease-in-out var(--delay) infinite;
+}
+
+/* The question mark at the end in pink */
+.contact__word:last-of-type .contact__letter:last-child {
+  color: var(--color-accent);
 }
 
 .contact__intro {
-  max-width: 560px;
+  max-width: 480px;
   margin: 24px 0 0;
-  color: var(--color-on-dark-soft);
-  font-size: 19px;
+  color: var(--color-muted);
+  font-size: 18px;
+  line-height: 1.6;
 }
 
 .contact__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 14px;
   margin-top: 32px;
 }
 
-.contact__button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 52px;
-  padding: 0 26px;
-  border: 2px solid var(--color-on-dark);
-  border-radius: var(--radius-pill);
-  color: var(--color-on-dark);
+/* ============ Footer ============ */
+.footer {
+  margin-top: 96px;
+  padding-bottom: 32px;
+  overflow: hidden;
+}
+
+/* Giant name made of moving pink dots */
+.footer__name {
+  margin: 0;
+  background-image: radial-gradient(circle, var(--color-accent) 2.2px, transparent 2.8px);
+  background-size: 9px 9px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(90px, 24vw, 330px);
   font-weight: 800;
-  text-decoration: none;
-  transition: transform 0.2s ease;
+  letter-spacing: -0.06em;
+  line-height: 0.85;
+  text-align: center;
+  animation: dots 6s linear infinite;
+  transition: background-size 0.5s var(--ease-bounce);
 }
 
-.contact__button:hover {
-  transform: translateY(-3px);
+.footer__name:hover {
+  background-size: 15px 15px;
 }
 
-.contact__button--primary {
-  background-color: var(--color-on-dark);
-  color: var(--color-ink);
-}
-
-/* Footer */
-.contact__footer {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  margin-top: 80px;
-  padding-top: 24px;
-  border-top: 1px solid #3a2c47;
-  color: #b9aec6;
+.footer__line {
+  margin-top: 24px;
+  color: var(--color-muted);
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 12px;
+  text-align: center;
 }
 
-.contact__check,
-.contact__tests {
+.footer__tests {
   color: var(--color-success);
-  font-weight: 600;
 }
 
-@media (max-width: 768px) {
-  .contact {
-    padding-top: 64px;
+@keyframes wave {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes dots {
+  to {
+    background-position: 40px 20px;
+  }
+}
+
+@media (max-width: 860px) {
+  .contact__inner {
+    grid-template-columns: 1fr;
   }
 
-  .contact__title {
-    font-size: 52px;
+  .contact :deep(.copier) {
+    justify-self: center;
   }
 }
 </style>

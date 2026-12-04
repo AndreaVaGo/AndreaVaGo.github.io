@@ -270,7 +270,11 @@
       "docker": "Docker · containers",
       "maven": "Maven · dependencies",
       "postman": "Postman · testing APIs",
-      "terminal": "Terminal · Git Bash"
+      "terminal": "Terminal · Git Bash",
+      "me": "Andrea Vallina González · this laptop's owner",
+      "heart": "Acompáñame · the project I love most",
+      "shrug": "When the test passes and you don't know why",
+      "undo": "Ctrl + Z · my favourite superpower"
     }
   },
   "contact": {

@@ -638,4 +638,15 @@ function togglePlay() {
     gap: 6px;
   }
 }
+
+/* Phones: the screen is small, so no icon and the subtitle goes under the text */
+@media (max-width: 640px) {
+  .scene__icon {
+    display: none;
+  }
+
+  .scene__caption {
+    position: static;
+  }
+}
 </style>

@@ -42,7 +42,7 @@
 
 This is my personal portfolio: **dark, modern and minimal**, with one star effect per section.
 
-> I spent 12 years working with customers, then studied Web Application Development (DAW) and completed the Full Stack bootcamp at **Factoría F5 Asturias**.
+> I spent 12 years working with customers, then studied IT Systems and Networks (SMR) and Web Application Development (DAW), and completed the Full Stack bootcamp at **Factoría F5 Asturias**.
 
 Instead of a template, every section is a **real object** that tells part of that story: a shop receipt you can scratch, a cinema that plays my career change as a film, my projects hanging on a clothesline, my laptop covered in stickers and a photocopier that copies my LinkedIn.
 

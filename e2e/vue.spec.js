@@ -66,7 +66,7 @@ test('shows the contact links from the menu', async ({ page }) => {
 
   await menu(page).getByRole('link', { name: 'Contacto' }).click()
 
-  await expect(page.getByRole('heading', { level: 2, name: /Tu empresa/ })).toBeInViewport()
+  await expect(page.getByRole('heading', { level: 2, name: '¿Hablamos?' })).toBeInViewport()
   await expect(page.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
     'href',
     'https://www.linkedin.com/in/andrea-vallina-gonzalez/',

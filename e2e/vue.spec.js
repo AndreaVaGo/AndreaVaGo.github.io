@@ -41,7 +41,10 @@ test('takes you to the projects from the hero button', async ({ page }) => {
   ).toBeInViewport()
 })
 
-test('brings the chosen project to the front of the fan', async ({ page }) => {
+test('takes down a project photo to see its details', async ({ page }) => {
+  // The photos never stop swaying, so Playwright can't click them.
+  // With reduced motion they stay still (and we check that mode too).
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
 
   await menu(page).getByRole('link', { name: 'Proyectos' }).click()
@@ -51,15 +54,11 @@ test('brings the chosen project to the front of the fan', async ({ page }) => {
   ).toBeInViewport()
 
   // Search inside the projects section (the hero has tiles with project names)
-  await page.locator('#projects').getByRole('button', { name: /Goxu/ }).click()
+  const photo = page.locator('#projects').getByRole('button', { name: /Goxu/ })
+  await photo.click()
 
-  await expect(page.getByRole('button', { name: 'Proyecto 2 de 3' })).toHaveAttribute(
-    'aria-current',
-    'true',
-  )
-  await expect(
-    page.getByRole('img', { name: 'Captura de pantalla de la app de restaurante Goxu' }),
-  ).toBeVisible()
+  await expect(photo).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('heading', { level: 3, name: 'Goxu' })).toBeVisible()
 })
 
 test('shows the contact links from the menu', async ({ page }) => {

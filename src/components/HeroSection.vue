@@ -39,7 +39,8 @@ const hero = computed(() => languageStore.texts.hero)
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 680px;
+  /* Fills the first screen, without the header */
+  min-height: max(640px, calc(100svh - 120px));
 }
 
 /* Name, rotating words and buttons, in the middle */
@@ -49,15 +50,15 @@ const hero = computed(() => languageStore.texts.hero)
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 22px;
-  width: min(640px, 100%);
+  gap: 28px;
+  width: min(1000px, 100%);
   text-align: center;
 }
 
 .hero__hello {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 15px;
   color: var(--color-muted);
 }
 
@@ -68,7 +69,7 @@ const hero = computed(() => languageStore.texts.hero)
   justify-content: center;
   gap: 10px;
   margin: 0;
-  font-size: 22px;
+  font-size: clamp(20px, 2.4vw, 30px);
   font-weight: 500;
   letter-spacing: -0.01em;
 }

@@ -26,9 +26,9 @@ const languages = ['es', 'en']
 .language-switch {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 15px;
   color: var(--color-muted);
 }
 

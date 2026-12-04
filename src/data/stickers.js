@@ -18,5 +18,9 @@ export const stickers = [
   { id: 'docker', text: 'Docker', color: '#2496ed', shape: 'pill', x: 23, y: 76, rotate: 5, size: 150, used: true },
   { id: 'maven', text: 'Maven', color: '#c2410c', shape: 'badge', x: 45, y: 70, rotate: -7, size: 110 },
   { id: 'postman', text: 'Postman', color: '#ef5b25', shape: 'circle', x: 62, y: 72, rotate: 12, size: 110 },
+  { id: 'me', text: 'AVG ♥', color: '#ff5fb8', textColor: '#0a0a0a', shape: 'pill', x: 31, y: 25, rotate: 6, size: 120 },
+  { id: 'heart', text: '♥', color: '#ff5fb8', shape: 'circle', x: 57, y: 22, rotate: -12, size: 72 },
+  { id: 'shrug', text: '¯\\_(ツ)_/¯', color: '#ffc2e2', textColor: '#0a0a0a', shape: 'pill', x: 3, y: 25, rotate: -5, size: 160 },
+  { id: 'undo', text: 'Ctrl+Z', color: '#ff2e93', shape: 'square', x: 87, y: 25, rotate: 10, size: 84 },
   { id: 'terminal', text: '>_', color: '#1c1c1f', textColor: '#3ddc97', shape: 'square', x: 80, y: 72, rotate: -5, size: 86 },
 ]

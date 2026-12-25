@@ -11,8 +11,7 @@
   "hero": {
     "lead": "Full Stack Developer. I build full web apps with Java, Spring Boot and Vue, writing the tests first.",
     "photoAlt": "Andrea Vallina González in profile, with glasses and her hair up",
-    "ctaProjects": "See projects",
-    "ctaContact": "Contact"
+    "ctaProjects": "See projects"
   },
   "about": {
     "statement": "I spent 12 years behind a shop counter learning the most important thing about any product: understanding the people who use it.",

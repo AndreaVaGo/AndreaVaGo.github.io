@@ -6,11 +6,6 @@ import ActivityBadge from '@/components/ActivityBadge.vue'
 import HeroPortrait from '@/components/HeroPortrait.vue'
 import TacticalLink from '@/components/TacticalLink.vue'
 
-defineProps({
-  // false while the intro is playing, so the animations wait for it
-  ready: { type: Boolean, default: true },
-})
-
 const languageStore = useLanguageStore()
 const hero = computed(() => languageStore.texts.hero)
 
@@ -21,10 +16,10 @@ const name = ['Andrea', 'Vallina', 'González']
 </script>
 
 <template>
-  <section ref="scene" class="hero" :class="{ 'hero--ready': ready }" aria-labelledby="hero-title">
+  <section ref="scene" class="hero" aria-labelledby="hero-title">
     <div ref="stage" class="hero__stage">
       <div class="hero__photo">
-        <HeroPortrait :alt="hero.photoAlt" :play="ready" :progress="progress" />
+        <HeroPortrait :alt="hero.photoAlt" :progress="progress" />
       </div>
 
       <div class="container hero__text">
@@ -109,13 +104,9 @@ const name = ['Andrea', 'Vallina', 'González']
   margin-top: 3svh;
 }
 
-/* Fade up when the hero is ready.
+/* Fade up when the page loads.
    The movement is short, so a button never escapes from a click */
 .hero__up {
-  opacity: 0;
-}
-
-.hero--ready .hero__up {
   animation: up 0.9s var(--ease-out) var(--delay, 0s) both;
 }
 

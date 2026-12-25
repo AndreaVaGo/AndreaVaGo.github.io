@@ -39,10 +39,7 @@ function onIntroDone() {
   </div>
 
   <main>
-    <div class="container">
-      <HeroSection :ready="!showIntro" />
-    </div>
-
+    <HeroSection :ready="!showIntro" />
     <AboutSection />
     <CinemaSection />
     <ProjectsSection />
@@ -52,7 +49,10 @@ function onIntroDone() {
 </template>
 
 <style scoped>
+/* The header stays above the hero photo */
 .app__header {
-  padding-top: 40px;
+  position: relative;
+  z-index: 3;
+  padding-top: 20px;
 }
 </style>

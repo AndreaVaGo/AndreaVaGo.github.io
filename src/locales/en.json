@@ -9,14 +9,8 @@
     "status": "Open to work"
   },
   "hero": {
-    "hello": "Hi, I'm",
-    "build": "I build",
-    "roles": [
-      "full web apps",
-      "REST APIs with Spring Boot",
-      "interfaces with Vue",
-      "with tests first"
-    ],
+    "lead": "Full Stack Developer. I build full web apps with Java, Spring Boot and Vue, writing the tests first.",
+    "photoAlt": "Andrea Vallina González in profile, with glasses and her hair up",
     "ctaProjects": "See projects",
     "ctaContact": "Contact"
   },

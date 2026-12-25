@@ -16,7 +16,7 @@
 ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 
-<img src="public/og-image.png" alt="The first screen: my name next to my portrait, with the hair made of code" width="800" />
+<img src="public/social-portrait.png" alt="The first screen: my name next to my portrait, with the hair made of code" width="800" />
 
 </div>
 

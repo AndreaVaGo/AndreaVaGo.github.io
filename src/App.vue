@@ -4,7 +4,7 @@ import IntroTerminal from '@/components/IntroTerminal.vue'
 import TheHeader from '@/components/TheHeader.vue'
 import HeroSection from '@/components/HeroSection.vue'
 import AboutSection from '@/components/AboutSection.vue'
-import CinemaSection from '@/components/CinemaSection.vue'
+import JourneySection from '@/components/JourneySection.vue'
 import ProjectsSection from '@/components/ProjectsSection.vue'
 import SkillsSection from '@/components/SkillsSection.vue'
 import ContactSection from '@/components/ContactSection.vue'
@@ -42,7 +42,7 @@ function onIntroDone() {
     <HeroSection :ready="!showIntro" />
     <ProjectsSection />
     <AboutSection />
-    <CinemaSection />
+    <JourneySection />
     <SkillsSection />
     <ContactSection />
   </main>

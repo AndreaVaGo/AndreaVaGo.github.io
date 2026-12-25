@@ -28,7 +28,6 @@ test('scrolls to the about section from the menu', async ({ page }) => {
   await menu(page).getByRole('link', { name: 'Sobre mí' }).click()
 
   await expect(page.locator('#about').getByRole('heading', { level: 2 })).toBeInViewport()
-  await expect(page.getByRole('article', { name: 'Tique de la tienda' })).toBeVisible()
 })
 
 test('takes you to the projects from the hero button', async ({ page }) => {
@@ -73,13 +72,19 @@ test('shows the contact links from the menu', async ({ page }) => {
   )
 })
 
-test('plays my film from the cinema ticket', async ({ page }) => {
+test('scrolls to my journey from the menu', async ({ page }) => {
   await page.goto('/')
 
-  await menu(page).getByRole('link', { name: 'Mi película' }).click()
-  const ticket = page.getByRole('button', { name: 'Ver la película de mi cambio' })
-  await ticket.click()
+  await menu(page).getByRole('link', { name: 'Trayectoria' }).click()
 
-  await expect(ticket).toHaveAttribute('aria-pressed', 'true')
-  await expect(ticket).toContainText('Parar')
+  await expect(page.getByRole('heading', { level: 2, name: 'Trayectoria' })).toBeInViewport()
+  await expect(page.getByText('Chill Out, 2006 – 2018')).toBeInViewport()
+})
+
+test('shows all my journey as a list for people who prefer less motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+
+  await expect(page.locator('#journey').getByRole('listitem')).toHaveCount(7)
+  await expect(page.getByRole('heading', { level: 3, name: 'Full Stack Developer' })).toBeVisible()
 })

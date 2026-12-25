@@ -2,7 +2,7 @@
   "nav": {
     "label": "Main navigation",
     "about": "About me",
-    "journey": "My film",
+    "journey": "Journey",
     "projects": "Projects",
     "contact": "Contact",
     "home": "Andrea Vallina González, go to the top",
@@ -15,123 +15,49 @@
     "ctaContact": "Contact"
   },
   "about": {
-    "label": "(01) about_me",
-    "titleLine1": "From the counter",
-    "titleLine2": "to code",
-    "textStart": "I spent 12 years behind a shop counter learning the most important thing about any product: ",
-    "textHighlight": "understanding the people who use it",
-    "textEnd": ". Scratch the receipt to see what was underneath.",
-    "paragraph2": "Then I studied two vocational degrees, IT Systems and Networks (SMR) and Web Application Development (DAW), did an internship as a developer and completed the Full Stack bootcamp at Factoría F5. Today I build apps with Java, Spring Boot and Vue, writing the tests first.",
-    "stats": [
-      {
-        "value": 12,
-        "prefix": "",
-        "suffix": "",
-        "label": "years with customers"
-      },
-      {
-        "value": 850,
-        "prefix": "",
-        "suffix": "h",
-        "label": "certified bootcamp"
-      },
-      {
-        "value": 50,
-        "prefix": "+",
-        "suffix": "✓",
-        "label": "passing tests on this site"
-      }
-    ],
-    "scratchHint": "Move your mouse (or finger) to scratch the receipt",
-    "scratchReveal": "Scratch it all",
-    "codeComment": "// This was always underneath",
-    "receipt": {
-      "label": "Shop receipt",
-      "shop": "SHOP · RECEIPT No. 2006",
-      "served": "Served by: Andrea",
-      "items": [
-        {
-          "name": "Customer service",
-          "value": "12 years"
-        },
-        {
-          "name": "Really listening",
-          "value": "x ∞"
-        },
-        {
-          "name": "Solving problems",
-          "value": "daily"
-        },
-        {
-          "name": "Patience",
-          "value": "plenty"
-        },
-        {
-          "name": "Teamwork",
-          "value": "included"
-        }
-      ],
-      "totalLabel": "TOTAL",
-      "total": "Understanding people",
-      "thanks": "Thank you for your visit!"
-    }
+    "statement": "I spent 12 years behind a shop counter learning the most important thing about any product: understanding the people who use it.",
+    "paragraph": "Then I studied IT Systems and Networks and Web Application Development, did an internship as a developer and completed the Full Stack bootcamp at Factoría F5. Today I build apps with Java, Spring Boot and Vue."
   },
-  "story": {
-    "label": "(02) my_film",
-    "title": "My change, now showing",
-    "intro": "Click the ticket: the curtain opens, the lights go down and the film begins.",
-    "ticket": {
-      "room": "TICKET · SCREEN F5",
-      "film": "From the counter to code",
-      "seat": "Row 1 · Seat ♥",
-      "play": "▶ Play",
-      "stop": "■ Stop",
-      "number": "No. 2006",
-      "label": "Watch the film of my change"
-    },
-    "scenes": [
+  "journey": {
+    "title": "Journey",
+    "now": "now",
+    "chapters": [
       {
-        "year": "2006 · SCENE 1",
-        "icon": "counter",
-        "title": "The counter",
-        "subtitle": "12 years serving people",
-        "caption": "— How can I help you?"
+        "title": "Customer service and sales",
+        "place": "Chill Out, 2006 – 2018",
+        "quote": "How can I help you?"
       },
       {
-        "year": "2019 · SCENE 2",
-        "icon": "terminal",
-        "title": "First command",
-        "subtitle": "Vocational degree in IT Systems and Networks · IES Bernaldo de Quirós",
-        "caption": "— What if this is my thing?"
+        "title": "IT Systems and Networks",
+        "place": "IES Bernaldo de Quirós, 2019 – 2021",
+        "quote": "What if this is my thing?"
       },
       {
-        "year": "2021 · SCENE 3",
-        "icon": "browser",
-        "title": "My first website",
-        "subtitle": "Higher vocational degree in Web Application Development · IES Doctor Fleming",
-        "caption": "— This is no longer a hobby."
+        "title": "Web Application Development",
+        "place": "IES Doctor Fleming, 2021 – 2023",
+        "quote": "This is no longer a hobby."
       },
       {
-        "year": "2023 · SCENE 4",
-        "icon": "team",
-        "title": "First internship",
-        "subtitle": "Full stack developer · Empatiza Consulting",
-        "caption": "— From the classroom to a real team."
+        "title": "Full stack developer internship",
+        "place": "Empatiza Consulting, 2023",
+        "quote": "From the classroom to a real team."
       },
       {
-        "year": "2026 · SCENE 5",
-        "icon": "clock",
-        "title": "850 hours",
-        "subtitle": "Full Stack bootcamp · Factoría F5",
-        "caption": "— Red test. Green test. Again."
+        "title": "HelpDesk, Principality of Asturias",
+        "place": "CGSI (Seresco), 2024 – 2026",
+        "quote": "How can I help you? Yes, again."
+      },
+      {
+        "title": "Full Stack bootcamp, 850 hours",
+        "place": "Factoría F5 Asturias, 2026",
+        "quote": "Red test. Green test. Again."
+      },
+      {
+        "title": "Full Stack Developer",
+        "place": "Looking for my first opportunity",
+        "quote": "To be continued…"
       }
-    ],
-    "final": {
-      "year": "TODAY",
-      "title": "Full Stack Developer",
-      "subtitleStart": "The end. Or rather: ",
-      "subtitleEnd": "to be continued…"
-    }
+    ]
   },
   "projects": {
     "title": "From the counter to code",

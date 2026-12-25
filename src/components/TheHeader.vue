@@ -1,5 +1,4 @@
 <script setup>
-import ActivityBadge from '@/components/ActivityBadge.vue'
 import LanguageSwitch from '@/components/LanguageSwitch.vue'
 import { useLanguageStore } from '@/stores/language'
 
@@ -15,11 +14,7 @@ const links = [
 
 <template>
   <header class="header">
-    <a href="#" class="header__logo" :aria-label="languageStore.texts.nav.home">
-      AVG<span class="header__dot">.</span>
-    </a>
-
-    <ActivityBadge :label="languageStore.texts.nav.status" />
+    <a href="#" class="header__logo" :aria-label="languageStore.texts.nav.home">AVG</a>
 
     <nav class="header__nav" :aria-label="languageStore.texts.nav.label">
       <a v-for="link in links" :key="link.key" :href="link.href" class="header__link">
@@ -36,52 +31,49 @@ const links = [
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px 36px;
+  justify-content: space-between;
+  gap: 8px 32px;
   min-height: 56px;
-  font-size: 17px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
 }
 
 .header__logo {
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  padding: 10px 0;
+  font-size: 20px;
+  font-weight: 700;
   text-decoration: none;
-}
-
-.header__dot {
-  color: var(--color-accent);
 }
 
 .header__nav {
   display: flex;
-  gap: 36px;
-  margin-left: auto;
+  gap: 32px;
 }
 
 .header__link {
-  color: var(--color-muted);
+  padding: 10px 0;
+  color: var(--color-ink);
   white-space: nowrap;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .header__link:hover {
-  color: var(--color-ink);
+  color: var(--color-muted);
 }
 
+/* Phones: the menu goes to its own line */
 @media (max-width: 768px) {
   .header {
-    justify-content: space-between;
-    gap: 14px 12px;
     font-size: 15px;
   }
 
   .header__nav {
     order: 3;
     flex-basis: 100%;
-    gap: 20px;
-    margin-left: 0;
-    overflow-x: auto;
+    justify-content: space-between;
+    gap: 12px;
   }
 }
 </style>

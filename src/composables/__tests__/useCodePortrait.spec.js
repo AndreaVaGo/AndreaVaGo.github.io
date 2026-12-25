@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { readCells, addLetters } from '../useCodePortrait'
+import { readCells, addLetters, fall, isOver, pushAway } from '../useCodePortrait'
 
 const WHITE = [255, 255, 255, 255]
 const BLACK = [0, 0, 0, 255]
@@ -27,9 +27,53 @@ describe('addLetters', () => {
     expect(letters).toEqual(['a', 'b', 'c'])
   })
 
+  it('paints the annotations in pink', () => {
+    const pinks = addLetters(cells, '@A b').map((cell) => cell.pink)
+
+    expect(pinks).toEqual([true, true, false])
+  })
+
   it('starts the code again when there are more cells than letters', () => {
     const letters = addLetters(cells, 'ab').map((cell) => cell.letter)
 
     expect(letters).toEqual(['a', 'b', 'a'])
+  })
+})
+
+describe('fall', () => {
+  const cell = { row: 45, delay: 0.5 }
+
+  it('starts above its place', () => {
+    const { arrived, up } = fall(cell, 0)
+
+    expect(arrived).toBe(0)
+    expect(up).toBeGreaterThan(0)
+  })
+
+  it('ends exactly in its place', () => {
+    expect(fall(cell, 10)).toEqual({ arrived: 1, up: 0 })
+  })
+})
+
+describe('isOver', () => {
+  it('knows if the mouse is over the portrait', () => {
+    expect(isOver({ x: 0.5, y: 0.5 })).toBe(true)
+    expect(isOver({ x: -0.2, y: 0.5 })).toBe(false)
+  })
+
+  it('works when there is no mouse', () => {
+    expect(isOver(null)).toBe(false)
+  })
+})
+
+describe('pushAway', () => {
+  const mouse = { x: 0, y: 0 }
+
+  it('moves a close letter away from the mouse', () => {
+    expect(pushAway({ x: 10, y: 0 }, mouse, 100).x).toBeGreaterThan(10)
+  })
+
+  it('leaves the far letters alone', () => {
+    expect(pushAway({ x: 200, y: 0 }, mouse, 100)).toEqual({ x: 200, y: 0 })
   })
 })

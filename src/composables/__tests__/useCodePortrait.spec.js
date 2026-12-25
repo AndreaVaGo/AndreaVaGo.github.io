@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { readCells, addLetters, fall, isOver, pushAway } from '../useCodePortrait'
+import { readCells, addLetters, fall, leap, isOver, pushAway } from '../useCodePortrait'
 
 const WHITE = [255, 255, 255, 255]
 const BLACK = [0, 0, 0, 255]
@@ -52,6 +52,19 @@ describe('fall', () => {
 
   it('ends exactly in its place', () => {
     expect(fall(cell, 10)).toEqual({ arrived: 1, up: 0 })
+  })
+})
+
+describe('leap', () => {
+  const cell = { row: 45, delay: 0.5 }
+
+  it('keeps the letters in their place at the beginning', () => {
+    expect(leap(cell, 0)).toEqual({ fallen: 0, down: 0 })
+  })
+
+  it('has dropped every letter at the end', () => {
+    // The last one to fall: at the top and with the longest delay
+    expect(leap({ row: 0, delay: 1 }, 1).fallen).toBe(1)
   })
 })
 

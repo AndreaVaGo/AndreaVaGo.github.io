@@ -69,14 +69,7 @@
         "description": "Un marketplace para encontrar personal cuidador que acompañe a familiares, en el hospital o en casa.",
         "image": "/images/projects/acompaname.webp",
         "imageAlt": "Portada de la web Acompáñame",
-        "stack": [
-          "Java 21",
-          "Spring Boot",
-          "Spring Security",
-          "Vue",
-          "MySQL",
-          "Docker"
-        ],
+        "stack": ["Java 21", "Spring Boot", "Spring Security", "Vue", "MySQL", "Docker"],
         "links": [
           {
             "label": "Código backend",
@@ -94,11 +87,7 @@
         "description": "Mi parte: los paneles de administración y de usuario, el detalle de producto y un pago simulado con tarjeta.",
         "image": "/images/projects/goxu.webp",
         "imageAlt": "Portada de la web Goxu",
-        "stack": [
-          "Spring Boot",
-          "Vue",
-          "MySQL"
-        ],
+        "stack": ["Spring Boot", "Vue", "MySQL"],
         "links": [
           {
             "label": "Código backend",
@@ -116,11 +105,7 @@
         "description": "SPA hecha en equipo con Vue y la API de Jikan, publicada en GitHub Pages.",
         "image": "/images/projects/otakuhub.webp",
         "imageAlt": "Portada de la web OtakuHub",
-        "stack": [
-          "Vue",
-          "Pinia",
-          "Vite"
-        ],
+        "stack": ["Vue", "Pinia", "Vite"],
         "links": [
           {
             "label": "Ver web",
@@ -135,36 +120,26 @@
     ]
   },
   "skills": {
-    "label": "(04) bootcamp",
-    "title": "Lo que aprendí en 850 horas",
-    "intro": "Mi portátil del bootcamp, lleno de pegatinas. Pasa el ratón para despegarlas y arrástralas a donde quieras. Las de la ★ están en mi proyecto final.",
-    "laptopLabel": "Pegatinas de mi portátil: tecnologías del bootcamp",
-    "usedNote": "en mi proyecto final",
-    "moveHint": "muévela con las flechas",
-    "reset": "Recolocar pegatinas",
-    "note": "↑ cada pegatina, algo que aprendí",
-    "tips": {
-      "html": "HTML · estructura semántica",
-      "css": "CSS y Sass · Flexbox, Grid, BEM",
-      "js": "JavaScript · DOM y API Fetch",
-      "ts": "TypeScript",
-      "vue": "Vue 3 · componentes y router",
-      "pinia": "Pinia · estado global",
-      "java": "Java · POO y principios SOLID",
-      "spring": "Spring Boot, Data y Security",
-      "sql": "MySQL · bases de datos",
-      "tdd": "TDD con JUnit 5 y Mockito",
-      "mvc": "MVC y arquitectura hexagonal",
-      "git": "Git y GitHub · Gitflow",
-      "docker": "Docker · contenedores",
-      "maven": "Maven · dependencias",
-      "postman": "Postman · probar APIs",
-      "terminal": "Terminal · Git Bash",
-      "me": "Andrea Vallina González · la dueña de este portátil",
-      "heart": "Acompáñame · el proyecto que más quiero",
-      "shrug": "Cuando el test pasa y no sabes por qué",
-      "undo": "Ctrl + Z · mi superpoder favorito"
-    }
+    "title": "Con lo que trabajo",
+    "rows": [
+      ["Java", "Spring Boot", "Vue", "JavaScript", "TypeScript", "HTML / CSS y Sass"],
+      ["MySQL", "Docker", "Git", "JUnit 5", "Postman", "IA con Claude", "Ollama"]
+    ],
+    "certificatesTitle": "Certificados",
+    "certificates": [
+      {
+        "name": "IT Specialist Networking",
+        "detail": "Certiport, 2024"
+      },
+      {
+        "name": "MTA Networking Fundamentals",
+        "detail": "Microsoft, 2020"
+      },
+      {
+        "name": "Desarrollo y actividades del hacker ético",
+        "detail": "SEPE, 300 horas, 2020"
+      }
+    ]
   },
   "contact": {
     "label": "(05) contacto",

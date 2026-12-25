@@ -11,8 +11,7 @@
   "hero": {
     "lead": "Full Stack Developer. Construyo apps web completas con Java, Spring Boot y Vue, con los tests primero.",
     "photoAlt": "Andrea Vallina González, de perfil, con gafas y el pelo recogido",
-    "ctaProjects": "Ver proyectos",
-    "ctaContact": "Contacto"
+    "ctaProjects": "Ver proyectos"
   },
   "about": {
     "statement": "Pasé 12 años detrás de un mostrador aprendiendo lo más importante de cualquier producto: entender a quien lo usa.",
@@ -69,14 +68,7 @@
         "description": "Un marketplace para encontrar personal cuidador que acompañe a familiares, en el hospital o en casa.",
         "image": "/images/projects/acompaname.webp",
         "imageAlt": "Portada de la web Acompáñame",
-        "stack": [
-          "Java 21",
-          "Spring Boot",
-          "Spring Security",
-          "Vue",
-          "MySQL",
-          "Docker"
-        ],
+        "stack": ["Java 21", "Spring Boot", "Spring Security", "Vue", "MySQL", "Docker"],
         "links": [
           {
             "label": "Código backend",
@@ -94,11 +86,7 @@
         "description": "Mi parte: los paneles de administración y de usuario, el detalle de producto y un pago simulado con tarjeta.",
         "image": "/images/projects/goxu.webp",
         "imageAlt": "Portada de la web Goxu",
-        "stack": [
-          "Spring Boot",
-          "Vue",
-          "MySQL"
-        ],
+        "stack": ["Spring Boot", "Vue", "MySQL"],
         "links": [
           {
             "label": "Código backend",
@@ -116,11 +104,7 @@
         "description": "SPA hecha en equipo con Vue y la API de Jikan, publicada en GitHub Pages.",
         "image": "/images/projects/otakuhub.webp",
         "imageAlt": "Portada de la web OtakuHub",
-        "stack": [
-          "Vue",
-          "Pinia",
-          "Vite"
-        ],
+        "stack": ["Vue", "Pinia", "Vite"],
         "links": [
           {
             "label": "Ver web",
@@ -135,54 +119,32 @@
     ]
   },
   "skills": {
-    "label": "(04) bootcamp",
-    "title": "Lo que aprendí en 850 horas",
-    "intro": "Mi portátil del bootcamp, lleno de pegatinas. Pasa el ratón para despegarlas y arrástralas a donde quieras. Las de la ★ están en mi proyecto final.",
-    "laptopLabel": "Pegatinas de mi portátil: tecnologías del bootcamp",
-    "usedNote": "en mi proyecto final",
-    "moveHint": "muévela con las flechas",
-    "reset": "Recolocar pegatinas",
-    "note": "↑ cada pegatina, algo que aprendí",
-    "tips": {
-      "html": "HTML · estructura semántica",
-      "css": "CSS y Sass · Flexbox, Grid, BEM",
-      "js": "JavaScript · DOM y API Fetch",
-      "ts": "TypeScript",
-      "vue": "Vue 3 · componentes y router",
-      "pinia": "Pinia · estado global",
-      "java": "Java · POO y principios SOLID",
-      "spring": "Spring Boot, Data y Security",
-      "sql": "MySQL · bases de datos",
-      "tdd": "TDD con JUnit 5 y Mockito",
-      "mvc": "MVC y arquitectura hexagonal",
-      "git": "Git y GitHub · Gitflow",
-      "docker": "Docker · contenedores",
-      "maven": "Maven · dependencias",
-      "postman": "Postman · probar APIs",
-      "terminal": "Terminal · Git Bash",
-      "me": "Andrea Vallina González · la dueña de este portátil",
-      "heart": "Acompáñame · el proyecto que más quiero",
-      "shrug": "Cuando el test pasa y no sabes por qué",
-      "undo": "Ctrl + Z · mi superpoder favorito"
-    }
+    "title": "Con lo que trabajo",
+    "rows": [
+      ["Java", "Spring Boot", "Vue", "JavaScript", "TypeScript", "HTML / CSS y Sass"],
+      ["MySQL", "Docker", "Git", "JUnit 5", "Postman", "IA con Claude", "Ollama"]
+    ],
+    "certificatesTitle": "Certificados",
+    "certificates": [
+      {
+        "name": "IT Specialist Networking",
+        "detail": "Certiport, 2024"
+      },
+      {
+        "name": "MTA Networking Fundamentals",
+        "detail": "Microsoft, 2020"
+      },
+      {
+        "name": "Desarrollo y actividades del hacker ético",
+        "detail": "SEPE, 300 horas, 2020"
+      }
+    ]
   },
   "contact": {
-    "label": "(05) contacto",
     "title": "¿Hablamos?",
-    "intro": "Busco mi primera oportunidad como desarrolladora full stack. Escríbeme por LinkedIn o echa un vistazo a mi código en GitHub.",
-    "copier": {
-      "label": "Fotocopiadora para copiar el enlace de mi LinkedIn",
-      "slip": "linkedin.com/in/andrea-vallina-gonzalez",
-      "button": "Copiar mi LinkedIn",
-      "idle": "LISTA",
-      "copying": "COPIANDO…",
-      "copied": "¡COPIADO! ✓",
-      "error": "COPIA A MANO",
-      "hint": "Pulsa el botón y te llevas una copia de mi LinkedIn en el portapapeles."
-    }
+    "intro": "Busco mi primera oportunidad como desarrolladora full stack. Escríbeme por LinkedIn o echa un vistazo a mi código en GitHub."
   },
   "footer": {
-    "tests": "+60 tests en verde",
-    "madeWith": "Hecho con Vue, Pinia y mucho CSS"
+    "madeWith": "Hecho con Vue, Pinia y mucho CSS."
   }
 }

@@ -6,7 +6,7 @@
 
 [![Live site](https://img.shields.io/badge/Live_site-andreavago.github.io-FF5FB8?style=for-the-badge&logo=githubpages&logoColor=white)](https://andreavago.github.io)
 [![Deploy](https://img.shields.io/github/actions/workflow/status/AndreaVaGo/AndreaVaGo.github.io/deploy.yml?branch=main&style=for-the-badge&label=Deploy)](https://github.com/AndreaVaGo/AndreaVaGo.github.io/actions)
-![Tests](https://img.shields.io/badge/Tests-95_passing-3DDC97?style=for-the-badge)
+![Tests](https://img.shields.io/badge/Tests-88_passing-3DDC97?style=for-the-badge)
 
 ![Vue](https://img.shields.io/badge/Vue_3-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
@@ -57,7 +57,6 @@ There are no UI, animation or 3D libraries: just Vue, CSS and canvas.
 
 | Section | What it shows | Star effect |
 |---|---|---|
-| ⌨️ **Intro** | `npm run andrea` in a terminal | My name decrypts from random symbols |
 | 👩‍💻 **Hero** | My name and what I build | A portrait where my face is a photo and my hair is code. Scroll and the letters fall |
 | 💻 **Projects** | Acompáñame, Goxu and OtakuHub | A 3D laptop that opens with the scroll. The screens get their color with the mouse |
 | 🧾 **About me** | "From the counter to code" | A sentence that lights up word by word |
@@ -152,11 +151,10 @@ When the language changes, `setLanguage` also updates `<html lang="…">`, so sc
 
 | Type | Tool | Tests | What they check |
 |---|---|:---:|---|
-| Unit | Vitest | 62 | Composables, language store and components |
+| Unit | Vitest | 55 | Composables, language store and components |
 | End-to-end | Playwright | 33 | Menu, languages, projects, journey, tools and contact (11 tests × 3 browsers) |
 
 - The math of the effects is in small functions without canvas or DOM, so it is easy to test
-- Effects that depend on time use **fake timers** (`vi.useFakeTimers`)
 - E2E tests find elements **by role** when they can, the same way a screen reader would
 - The version with **reduced motion** has its own tests
 
@@ -202,7 +200,7 @@ push to main → install dependencies → build → deploy to GitHub Pages
 
 - Semantic HTML, with one `h1` (my name) and a clear hierarchy of headings
 - Decorative canvases and loose letters are hidden from screen readers, and the texts stay readable
-- With `prefers-reduced-motion` there is no intro, the scroll scenes are short and the journey is a normal list
+- With `prefers-reduced-motion` the scroll scenes are short and the journey is a normal list
 - Visible focus, and buttons and links that work with the keyboard
 
 ---

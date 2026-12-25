@@ -18,6 +18,11 @@
   --color-success: #3ddc97;
   --color-danger: #ff6b81;
 
+  /* Light sections */
+  --color-paper: #efefed;
+  --color-paper-ink: #121212;
+  --color-paper-muted: #55554f;
+
   /* Typography */
   --font-sans: 'Inter', system-ui, sans-serif;
   --font-display: 'Inter Tight', 'Inter', system-ui, sans-serif;

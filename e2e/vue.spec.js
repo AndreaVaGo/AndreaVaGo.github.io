@@ -98,3 +98,26 @@ test('shows my tools and my certificates', async ({ page }) => {
   await expect(skills.getByRole('listitem').filter({ hasText: 'IA con Claude' })).toBeVisible()
   await expect(skills.getByRole('heading', { level: 3 })).toHaveCount(3)
 })
+
+test('makes the letters heavier next to the mouse', async ({ page }) => {
+  await page.goto('/')
+  await menu(page).getByRole('link', { name: 'Contacto' }).click()
+  const title = page.locator('#contact-title')
+  const letters = title.locator('[data-letter]')
+  const weight = (letter) => letter.evaluate((item) => Number(getComputedStyle(item).fontWeight))
+
+  // hover() waits until the letter is still, but these letters never stop.
+  // So we move the mouse ourselves, again and again until the scroll ends
+  await expect
+    .poll(
+      async () => {
+        const box = await title.boundingBox()
+        await page.mouse.move(box.x + 40, box.y + box.height / 2)
+        return weight(letters.first())
+      },
+      { timeout: 15000 },
+    )
+    .toBeGreaterThan(800)
+
+  await expect.poll(() => weight(letters.last())).toBeLessThan(400)
+})

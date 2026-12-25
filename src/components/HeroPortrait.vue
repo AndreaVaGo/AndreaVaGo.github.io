@@ -6,6 +6,8 @@ const props = defineProps({
   alt: { type: String, required: true },
   // Starts the animation (the hero waits for the intro)
   play: { type: Boolean, default: true },
+  // How much of the hero we have scrolled, from 0 to 1. My face falls with it
+  progress: { type: Number, default: 0 },
 })
 
 // Files in /public are used by their URL. With :src Vue leaves the text as it is;
@@ -26,7 +28,9 @@ async function onPhotoLoad() {
 
 // The letters fall when the photo is ready and the intro has finished
 watch([cells, () => props.play], () => {
-  if (cells.value && props.play) start(portrait.value, canvas.value, cells.value)
+  if (cells.value && props.play) {
+    start(portrait.value, canvas.value, cells.value, () => props.progress)
+  }
 })
 
 const followMouse = (event) => onPointerMove(event, portrait.value)
@@ -59,9 +63,11 @@ onBeforeUnmount(() => window.removeEventListener('pointermove', followMouse))
 
 .portrait__code {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  /* The height comes from the size of the canvas: it's taller than the photo */
   width: 100%;
-  height: 100%;
+  pointer-events: none;
 }
 
 /* First hole: my hair. Second hole: a lens that follows the mouse */
@@ -73,7 +79,7 @@ onBeforeUnmount(() => window.removeEventListener('pointermove', followMouse))
   mask-image:
     linear-gradient(68deg, #000 45%, transparent 63%),
     radial-gradient(
-      circle 15cqw at var(--lens-x, -50%) var(--lens-y, -50%),
+      circle var(--lens-size, 15cqw) at var(--lens-x, -50%) var(--lens-y, -50%),
       transparent 40%,
       #000 100%
     );

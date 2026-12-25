@@ -134,26 +134,15 @@
     }
   },
   "projects": {
-    "label": "(03) proyectos",
-    "title": "Lo que he construido",
-    "hint": "Mis proyectos, recién revelados y colgados a secar. Haz clic en una foto para descolgarla y ver los detalles.",
-    "lineLabel": "Fotos de mis proyectos colgadas en una cuerda",
-    "more": "Más proyectos en GitHub",
+    "title": "Del mostrador al código",
+    "choose": "Elige un proyecto",
     "items": [
       {
         "name": "Acompáñame",
-        "kind": "Proyecto final · personal cuidador para tus familiares",
-        "meta": "Spring Boot · Vue",
-        "year": "2026",
-        "image": "/images/projects/acompaname.png",
-        "imageAlt": "Captura de pantalla de la app Acompáñame",
-        "badges": [
-          {
-            "type": "wip",
-            "label": "En obras"
-          }
-        ],
-        "description": "Mi proyecto final: un marketplace para encontrar personal cuidador que acompañe a familiares, en el hospital o en casa.",
+        "kind": "Proyecto final, en desarrollo",
+        "description": "Un marketplace para encontrar personal cuidador que acompañe a familiares, en el hospital o en casa.",
+        "image": "/images/projects/acompaname.webp",
+        "imageAlt": "Portada de la web Acompáñame",
         "stack": [
           "Java 21",
           "Spring Boot",
@@ -175,18 +164,10 @@
       },
       {
         "name": "Goxu",
-        "kind": "App de restaurante · en equipo",
-        "meta": "Spring Boot · Vue",
-        "year": "2026",
-        "image": "/images/projects/goxu.png",
-        "imageAlt": "Captura de pantalla de la app de restaurante Goxu",
-        "badges": [
-          {
-            "type": "team",
-            "label": "En equipo"
-          }
-        ],
-        "description": "App de restaurante hecha en equipo. Mi parte: los paneles de administración y de usuario, el detalle de producto y un pago simulado con tarjeta.",
+        "kind": "App de restaurante, en equipo",
+        "description": "Mi parte: los paneles de administración y de usuario, el detalle de producto y un pago simulado con tarjeta.",
+        "image": "/images/projects/goxu.webp",
+        "imageAlt": "Portada de la web Goxu",
         "stack": [
           "Spring Boot",
           "Vue",
@@ -205,22 +186,10 @@
       },
       {
         "name": "OtakuHub",
-        "kind": "SPA en Vue con la API de Jikan · en equipo",
-        "meta": "Vue · Pinia",
-        "year": "2026",
-        "image": "/images/projects/the-univers-of-things.png",
-        "imageAlt": "Captura de pantalla de la web OtakuHub",
-        "badges": [
-          {
-            "type": "live",
-            "label": "En servicio"
-          },
-          {
-            "type": "team",
-            "label": "En equipo"
-          }
-        ],
+        "kind": "SPA publicada, en equipo",
         "description": "SPA hecha en equipo con Vue y la API de Jikan, publicada en GitHub Pages.",
+        "image": "/images/projects/otakuhub.webp",
+        "imageAlt": "Portada de la web OtakuHub",
         "stack": [
           "Vue",
           "Pinia",

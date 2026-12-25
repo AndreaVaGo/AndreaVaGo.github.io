@@ -20,23 +20,18 @@ defineProps({
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  padding: 9px 18px 9px 15px;
-  border: 1px solid #1f3b2e;
-  border-radius: var(--radius-pill);
-  background-color: #0c1712;
-  color: #c9efd9;
-  font-size: 15px;
+  color: var(--color-ink);
+  font-size: 17px;
   white-space: nowrap;
 }
 
-/* Green dot that "breathes", like an online status */
+/* Pink dot that "breathes", like an online status */
 .badge__dot {
   position: relative;
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background-color: var(--color-success);
-  box-shadow: 0 0 10px var(--color-success);
+  background-color: var(--color-accent);
 }
 
 /* Three rings grow and fade one after another */
@@ -44,18 +39,18 @@ defineProps({
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background-color: var(--color-success);
+  background-color: var(--color-accent);
   animation: pulse 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) var(--delay) infinite;
 }
 
 @keyframes pulse {
   from {
-    opacity: 0.7;
+    opacity: 0.6;
     transform: scale(1);
   }
   to {
     opacity: 0;
-    transform: scale(3.2);
+    transform: scale(2.6);
   }
 }
 

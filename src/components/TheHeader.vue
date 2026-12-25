@@ -5,9 +5,9 @@ import { useLanguageStore } from '@/stores/language'
 const languageStore = useLanguageStore()
 
 const links = [
+  { href: '#projects', key: 'projects' },
   { href: '#about', key: 'about' },
   { href: '#story', key: 'journey' },
-  { href: '#projects', key: 'projects' },
   { href: '#contact', key: 'contact' },
 ]
 </script>

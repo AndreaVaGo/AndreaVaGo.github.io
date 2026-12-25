@@ -40,9 +40,9 @@ function onIntroDone() {
 
   <main>
     <HeroSection :ready="!showIntro" />
+    <ProjectsSection />
     <AboutSection />
     <CinemaSection />
-    <ProjectsSection />
     <SkillsSection />
     <ContactSection />
   </main>

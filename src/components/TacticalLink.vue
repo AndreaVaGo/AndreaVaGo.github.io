@@ -1,7 +1,7 @@
 <script setup>
 defineProps({
   href: { type: String, required: true },
-  // Pink button for the main action
+  // Light button for the main action
   primary: { type: Boolean, default: false },
   // Opens in a new tab
   external: { type: Boolean, default: false },
@@ -16,64 +16,50 @@ defineProps({
     :target="external ? '_blank' : undefined"
     :rel="external ? 'noopener noreferrer' : undefined"
   >
-    <span aria-hidden="true">[</span>
     <slot />
-    <span aria-hidden="true">]</span>
   </a>
 </template>
 
 <style scoped>
-/* A button with depth: it sinks when you hover and press it */
+/* A simple pill that shrinks a little when you press it */
 .tac {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 50px;
-  padding: 0 22px;
-  border: 1px solid #2e2e2e;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-surface);
+  padding: 0 26px;
+  border: 1px solid var(--color-muted);
+  border-radius: var(--radius-pill);
   color: var(--color-ink);
-  font-family: var(--font-mono);
-  font-size: 13px;
+  font-family: var(--font-display);
+  font-size: 17px;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   text-decoration: none;
-  box-shadow:
-    0 6px 0 #000000,
-    0 6px 0 1px #2e2e2e;
   transition:
-    transform 0.12s ease,
-    box-shadow 0.12s ease;
+    transform 0.2s var(--ease-out),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .tac:hover {
-  transform: translateY(3px);
-  box-shadow:
-    0 3px 0 #000000,
-    0 3px 0 1px #2e2e2e;
+  border-color: var(--color-ink);
+  background-color: var(--color-ink);
+  color: var(--color-bg);
 }
 
 .tac:active {
-  transform: translateY(6px);
-  box-shadow:
-    0 0 0 #000000,
-    0 0 0 1px #2e2e2e;
+  transform: scale(0.96);
 }
 
 .tac--primary {
-  border-color: var(--color-accent);
-  background-color: var(--color-accent);
+  border-color: var(--color-ink);
+  background-color: var(--color-ink);
   color: var(--color-bg);
-  box-shadow: 0 6px 0 var(--color-accent-dark);
 }
 
 .tac--primary:hover {
-  box-shadow: 0 3px 0 var(--color-accent-dark);
-}
-
-.tac--primary:active {
-  box-shadow: 0 0 0 var(--color-accent-dark);
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
 }
 </style>

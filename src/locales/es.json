@@ -2,7 +2,7 @@
   "nav": {
     "label": "Navegación principal",
     "about": "Sobre mí",
-    "journey": "Mi película",
+    "journey": "Trayectoria",
     "projects": "Proyectos",
     "contact": "Contacto",
     "home": "Andrea Vallina González, ir al inicio",
@@ -18,62 +18,46 @@
     "statement": "Pasé 12 años detrás de un mostrador aprendiendo lo más importante de cualquier producto: entender a quien lo usa.",
     "paragraph": "Después estudié Sistemas Microinformáticos y Redes y Desarrollo de Aplicaciones Web, hice prácticas como desarrolladora y completé el bootcamp Full Stack de Factoría F5. Hoy construyo apps con Java, Spring Boot y Vue."
   },
-  "story": {
-    "label": "(02) mi_película",
-    "title": "Mi cambio, en cartelera",
-    "intro": "Haz clic en la entrada: se abre el telón, se apagan las luces y empieza la película.",
-    "ticket": {
-      "room": "ENTRADA · SALA F5",
-      "film": "Del mostrador al código",
-      "seat": "Fila 1 · Butaca ♥",
-      "play": "▶ Ver",
-      "stop": "■ Parar",
-      "number": "N.º 2006",
-      "label": "Ver la película de mi cambio"
-    },
-    "scenes": [
+  "journey": {
+    "title": "Trayectoria",
+    "now": "hoy",
+    "chapters": [
       {
-        "year": "2006 · ESCENA 1",
-        "icon": "counter",
-        "title": "El mostrador",
-        "subtitle": "12 años atendiendo a personas",
-        "caption": "— ¿En qué puedo ayudarle?"
+        "title": "Atención al público y ventas",
+        "place": "Chill Out, 2006 – 2018",
+        "quote": "¿En qué puedo ayudarle?"
       },
       {
-        "year": "2019 · ESCENA 2",
-        "icon": "terminal",
-        "title": "Primer comando",
-        "subtitle": "FP GM SMR · IES Bernaldo de Quirós",
-        "caption": "— ¿Y si esto es lo mío?"
+        "title": "Sistemas Microinformáticos y Redes",
+        "place": "IES Bernaldo de Quirós, 2019 – 2021",
+        "quote": "¿Y si esto es lo mío?"
       },
       {
-        "year": "2021 · ESCENA 3",
-        "icon": "browser",
-        "title": "Mi primera web",
-        "subtitle": "FP GS DAW · IES Doctor Fleming",
-        "caption": "— Esto ya no es un hobby."
+        "title": "Desarrollo de Aplicaciones Web",
+        "place": "IES Doctor Fleming, 2021 – 2023",
+        "quote": "Esto ya no es un hobby."
       },
       {
-        "year": "2023 · ESCENA 4",
-        "icon": "team",
-        "title": "Primeras prácticas",
-        "subtitle": "Desarrolladora full stack · Empatiza Consulting",
-        "caption": "— Del aula a un equipo de verdad."
+        "title": "Prácticas de desarrolladora full stack",
+        "place": "Empatiza Consulting, 2023",
+        "quote": "Del aula a un equipo de verdad."
       },
       {
-        "year": "2026 · ESCENA 5",
-        "icon": "clock",
-        "title": "850 horas",
-        "subtitle": "Bootcamp Full Stack · Factoría F5",
-        "caption": "— Test en rojo. Test en verde. Otra vez."
+        "title": "HelpDesk, Principado de Asturias",
+        "place": "CGSI (Seresco), 2024 – 2026",
+        "quote": "¿En qué puedo ayudarle? Sí, otra vez."
+      },
+      {
+        "title": "Bootcamp Full Stack, 850 horas",
+        "place": "Factoría F5 Asturias, 2026",
+        "quote": "Test en rojo. Test en verde. Otra vez."
+      },
+      {
+        "title": "Full Stack Developer",
+        "place": "Buscando mi primera oportunidad",
+        "quote": "Continuará…"
       }
-    ],
-    "final": {
-      "year": "HOY",
-      "title": "Full Stack Developer",
-      "subtitleStart": "Fin. O mejor dicho: ",
-      "subtitleEnd": "continuará…"
-    }
+    ]
   },
   "projects": {
     "title": "Del mostrador al código",

@@ -7,7 +7,7 @@ const languageStore = useLanguageStore()
 const links = [
   { href: '#projects', key: 'projects' },
   { href: '#about', key: 'about' },
-  { href: '#story', key: 'journey' },
+  { href: '#journey', key: 'journey' },
   { href: '#contact', key: 'contact' },
 ]
 </script>

@@ -27,7 +27,7 @@ test('scrolls to the about section from the menu', async ({ page }) => {
 
   await menu(page).getByRole('link', { name: 'Sobre mí' }).click()
 
-  await expect(page.getByRole('heading', { level: 2, name: /Del mostrador/ })).toBeInViewport()
+  await expect(page.locator('#about').getByRole('heading', { level: 2 })).toBeInViewport()
   await expect(page.getByRole('article', { name: 'Tique de la tienda' })).toBeVisible()
 })
 
@@ -36,29 +36,29 @@ test('takes you to the projects from the hero button', async ({ page }) => {
 
   await page.getByRole('link', { name: 'Ver proyectos' }).click()
 
-  await expect(
-    page.getByRole('heading', { level: 2, name: 'Lo que he construido' }),
-  ).toBeInViewport()
+  await expect(page.locator('#projects').getByRole('heading', { level: 2 })).toBeInViewport()
 })
 
-test('takes down a project photo to see its details', async ({ page }) => {
-  // The photos never stop swaying, so Playwright can't click them.
-  // With reduced motion they stay still (and we check that mode too).
+test('changes the project on the laptop with the buttons', async ({ page }) => {
+  await page.goto('/')
+  await menu(page).getByRole('link', { name: 'Proyectos' }).click()
+
+  const button = page.getByRole('button', { name: 'Goxu' })
+  await button.click()
+
+  await expect(button).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('heading', { level: 3, name: 'Goxu' })).toBeVisible()
+})
+
+test('opens the laptop without animations for people who prefer less motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
 
-  await menu(page).getByRole('link', { name: 'Proyectos' }).click()
+  const button = page.getByRole('button', { name: 'OtakuHub' })
+  await button.click()
 
-  await expect(
-    page.getByRole('heading', { level: 2, name: 'Lo que he construido' }),
-  ).toBeInViewport()
-
-  // Search inside the projects section (the hero has tiles with project names)
-  const photo = page.locator('#projects').getByRole('button', { name: /Goxu/ })
-  await photo.click()
-
-  await expect(photo).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.getByRole('heading', { level: 3, name: 'Goxu' })).toBeVisible()
+  await expect(button).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('heading', { level: 3, name: 'OtakuHub' })).toBeVisible()
 })
 
 test('shows the contact links from the menu', async ({ page }) => {

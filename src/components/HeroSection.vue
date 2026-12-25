@@ -1,8 +1,9 @@
 <script setup>
 import { computed } from 'vue'
+import { useScrollProgress } from '@/composables/useScrollProgress'
 import { useLanguageStore } from '@/stores/language'
-import HeroSignature from '@/components/HeroSignature.vue'
-import WordRoll from '@/components/WordRoll.vue'
+import ActivityBadge from '@/components/ActivityBadge.vue'
+import HeroPortrait from '@/components/HeroPortrait.vue'
 import TacticalLink from '@/components/TacticalLink.vue'
 
 defineProps({
@@ -12,93 +13,116 @@ defineProps({
 
 const languageStore = useLanguageStore()
 const hero = computed(() => languageStore.texts.hero)
+
+const { scene, stage, progress } = useScrollProgress()
+
+// My name in three lines
+const name = ['Andrea', 'Vallina', 'González']
 </script>
 
 <template>
-  <section class="hero" :class="{ 'hero--ready': ready }" aria-labelledby="hero-title">
-    <div class="hero__center">
-      <p class="hero__hello hero__up">{{ hero.hello }}</p>
+  <section ref="scene" class="hero" :class="{ 'hero--ready': ready }" aria-labelledby="hero-title">
+    <div ref="stage" class="hero__stage">
+      <div class="hero__photo">
+        <HeroPortrait :alt="hero.photoAlt" :play="ready" :progress="progress" />
+      </div>
 
-      <HeroSignature id="hero-title" :play="ready" />
+      <div class="container hero__text">
+        <h1 id="hero-title" class="hero__name hero__up">
+          <template v-for="word in name" :key="word">
+            <span class="hero__word">{{ word }}</span
+            >{{ ' ' }}
+          </template>
+        </h1>
 
-      <p class="hero__build hero__up" style="--delay: 0.3s">
-        <span class="hero__build-label">{{ hero.build }}</span>
-        <WordRoll :words="hero.roles" :play="ready" />
-      </p>
+        <p class="hero__lead hero__up" style="--delay: 0.15s">{{ hero.lead }}</p>
 
-      <div class="hero__actions hero__up" style="--delay: 0.45s">
-        <TacticalLink href="#projects" primary>{{ hero.ctaProjects }}</TacticalLink>
-        <TacticalLink href="#contact">{{ hero.ctaContact }}</TacticalLink>
+        <div class="hero__actions hero__up" style="--delay: 0.3s">
+          <TacticalLink href="#projects" primary>{{ hero.ctaProjects }}</TacticalLink>
+          <ActivityBadge :label="languageStore.texts.nav.status" />
+        </div>
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
+/* The scene is taller than the screen: the extra space is the time to fall */
 .hero {
-  position: relative;
-  display: grid;
-  place-items: center;
-  /* Fills the first screen, without the header */
-  min-height: max(640px, calc(100svh - 120px));
+  --stage-height: max(500px, calc(100svh - 76px));
+  height: calc(var(--stage-height) + 110svh);
+  /* Cuts the photo at the sides, but lets it go up behind the header */
+  overflow-x: clip;
+  font-family: var(--font-display);
 }
 
-/* Name, rotating words and buttons, in the middle */
-.hero__center {
-  position: relative;
-  z-index: 2;
+/* The stage fills the first screen (without the header) and stays still while we scroll */
+.hero__stage {
+  position: sticky;
+  top: 0;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 28px;
-  width: min(1000px, 100%);
-  text-align: center;
+  align-items: flex-end;
+  height: var(--stage-height);
 }
 
-.hero__hello {
+/* The photo sits on the right, behind the text */
+.hero__photo {
+  position: absolute;
+  right: max(-4vw, calc(50vw - 850px));
+  bottom: -40px;
+  width: min(64vw, 100svh, 940px);
+}
+
+/* The empty space of this box doesn't cover the photo */
+.hero__text {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-bottom: min(5vw, 6svh);
+}
+
+.hero__name {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 15px;
-  color: var(--color-muted);
+  font-size: clamp(56px, min(8.4vw, 15svh), 118px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
 }
 
-.hero__build {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: center;
-  gap: 10px;
-  margin: 0;
-  font-size: clamp(20px, 2.4vw, 30px);
-  font-weight: 500;
-  letter-spacing: -0.01em;
+.hero__word {
+  display: block;
 }
 
-.hero__build-label {
-  color: var(--color-muted);
+.hero__lead {
+  max-width: 400px;
+  margin: 3svh 0 0;
+  color: var(--color-ink-soft);
+  font-size: 20px;
+  line-height: 1.45;
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 8px;
+  align-items: center;
+  gap: 14px 28px;
+  margin-top: 3svh;
 }
 
-/* Fade up when the hero is ready */
+/* Fade up when the hero is ready.
+   The movement is short, so a button never escapes from a click */
 .hero__up {
   opacity: 0;
 }
 
 .hero--ready .hero__up {
-  animation: up 0.7s var(--ease-out) var(--delay, 0s) both;
+  animation: up 0.9s var(--ease-out) var(--delay, 0s) both;
 }
 
 @keyframes up {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
@@ -106,15 +130,32 @@ const hero = computed(() => languageStore.texts.hero)
   }
 }
 
-/* Tablets and phones */
-@media (max-width: 900px) {
+/* Tablets and phones: the photo goes on top and the text below */
+@media (max-width: 768px) {
   .hero {
-    min-height: auto;
-    padding: 96px 0 64px;
+    --stage-height: max(520px, calc(100svh - 120px));
   }
 
-  .hero__build {
+  .hero__photo {
+    top: -20px;
+    right: -10vw;
+    bottom: auto;
+    width: min(108vw, 56svh);
+  }
+
+  .hero__text {
+    padding-top: 200px;
+  }
+
+  .hero__lead {
     font-size: 18px;
+  }
+}
+
+/* Less motion: no fall, so no extra space */
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    height: var(--stage-height);
   }
 }
 </style>

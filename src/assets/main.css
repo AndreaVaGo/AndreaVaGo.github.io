@@ -7,7 +7,7 @@
   --color-accent-dark: #8c2f63;
 
   /* Base colors */
-  --color-bg: #0a0a0a;
+  --color-bg: #0e0e0e;
   --color-surface: #151515;
   --color-surface-soft: #1c1c1f;
   --color-ink: #f2f2f2;
@@ -18,8 +18,14 @@
   --color-success: #3ddc97;
   --color-danger: #ff6b81;
 
+  /* Light sections */
+  --color-paper: #efefed;
+  --color-paper-ink: #121212;
+  --color-paper-muted: #55554f;
+
   /* Typography */
   --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Inter Tight', 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --font-hand: 'Caveat', cursive;
 

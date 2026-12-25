@@ -9,14 +9,8 @@
     "status": "Open to work"
   },
   "hero": {
-    "hello": "Hi, I'm",
-    "build": "I build",
-    "roles": [
-      "full web apps",
-      "REST APIs with Spring Boot",
-      "interfaces with Vue",
-      "with tests first"
-    ],
+    "lead": "Full Stack Developer. I build full web apps with Java, Spring Boot and Vue, writing the tests first.",
+    "photoAlt": "Andrea Vallina González in profile, with glasses and her hair up",
     "ctaProjects": "See projects",
     "ctaContact": "Contact"
   },
@@ -140,26 +134,15 @@
     }
   },
   "projects": {
-    "label": "(03) projects",
-    "title": "What I've built",
-    "hint": "My projects, freshly developed and hung up to dry. Click a photo to take it down and see the details.",
-    "lineLabel": "Photos of my projects hanging on a line",
-    "more": "More projects on GitHub",
+    "title": "From the counter to code",
+    "choose": "Choose a project",
     "items": [
       {
         "name": "Acompáñame",
-        "kind": "Final project · caregivers for your loved ones",
-        "meta": "Spring Boot · Vue",
-        "year": "2026",
-        "image": "/images/projects/acompaname.png",
-        "imageAlt": "Screenshot of the Acompáñame app",
-        "badges": [
-          {
-            "type": "wip",
-            "label": "Under construction"
-          }
-        ],
-        "description": "My final project: a marketplace to find caregivers who can stay with your loved ones, at the hospital or at home.",
+        "kind": "Final project, in development",
+        "description": "A marketplace to find caregivers who can stay with your loved ones, at the hospital or at home.",
+        "image": "/images/projects/acompaname.webp",
+        "imageAlt": "Home page of the Acompáñame website",
         "stack": [
           "Java 21",
           "Spring Boot",
@@ -181,18 +164,10 @@
       },
       {
         "name": "Goxu",
-        "kind": "Restaurant app · team project",
-        "meta": "Spring Boot · Vue",
-        "year": "2026",
-        "image": "/images/projects/goxu.png",
-        "imageAlt": "Screenshot of the Goxu restaurant app",
-        "badges": [
-          {
-            "type": "team",
-            "label": "Team project"
-          }
-        ],
-        "description": "Restaurant app built as a team. My part: the admin and user dashboards, the product detail page and a simulated card payment.",
+        "kind": "Restaurant app, team project",
+        "description": "My part: the admin and user dashboards, the product detail page and a simulated card payment.",
+        "image": "/images/projects/goxu.webp",
+        "imageAlt": "Home page of the Goxu website",
         "stack": [
           "Spring Boot",
           "Vue",
@@ -211,22 +186,10 @@
       },
       {
         "name": "OtakuHub",
-        "kind": "Vue SPA with the Jikan API · team project",
-        "meta": "Vue · Pinia",
-        "year": "2026",
-        "image": "/images/projects/the-univers-of-things.png",
-        "imageAlt": "Screenshot of OtakuHub website",
-        "badges": [
-          {
-            "type": "live",
-            "label": "Live"
-          },
-          {
-            "type": "team",
-            "label": "Team project"
-          }
-        ],
+        "kind": "Published SPA, team project",
         "description": "Single page app built as a team with Vue and the Jikan API, published on GitHub Pages.",
+        "image": "/images/projects/otakuhub.webp",
+        "imageAlt": "Home page of the OtakuHub website",
         "stack": [
           "Vue",
           "Pinia",

@@ -11,6 +11,9 @@ const DARKEST = 0.12
 // Seconds that a letter needs to fall
 const FALL_TIME = 1.1
 
+// The canvas is taller than the photo, so the letters have space to fall
+const CANVAS_HEIGHT = 1.6
+
 // Keeps a number between 0 and 1
 const limit = (number) => Math.min(1, Math.max(0, number))
 
@@ -52,6 +55,16 @@ export function fall(cell, seconds) {
   const left = (1 - arrived) ** 4
 
   return { arrived, up: left * 0.6 }
+}
+
+// Step 4: how far a letter has fallen when we scroll. progress goes from 0 to 1
+export function leap(cell, progress) {
+  // First my face turns into code (0 to 0.3), and then the letters start to fall
+  const start = 0.3 + (1 - cell.row / ROWS) * 0.14 + cell.delay * 0.24
+  const fallen = limit((progress - start) / 0.3)
+
+  // Slow at the beginning and faster and faster, like a real fall
+  return { fallen, down: fallen ** 3 * CANVAS_HEIGHT }
 }
 
 // The position of the mouse goes from 0 to 1 when it is over the portrait
@@ -103,7 +116,7 @@ export function useCodePortrait() {
   // and then we use it many times, like a rubber stamp
   function makeStamps(canvas) {
     const letters = [...new Set(portraitCode + shopPrices)]
-    const size = Math.ceil((canvas.height / ROWS) * 1.4)
+    const size = Math.ceil((canvas.width / ROWS) * 1.4)
     const sheet = document.createElement('canvas')
     sheet.width = size * letters.length
     sheet.height = size * 2
@@ -135,11 +148,11 @@ export function useCodePortrait() {
     if (canvas.width === size && stamps) return
 
     canvas.width = size
-    canvas.height = size
+    canvas.height = Math.round(size * CANVAS_HEIGHT)
     stamps = makeStamps(canvas)
   }
 
-  function draw(canvas, cells, seconds) {
+  function draw(canvas, cells, seconds, progress) {
     const context = canvas.getContext('2d')
     const size = canvas.width
     const radius = size * 0.15
@@ -160,22 +173,24 @@ export function useCodePortrait() {
       )
     }
 
-    context.clearRect(0, 0, size, size)
+    context.clearRect(0, 0, canvas.width, canvas.height)
 
     cells.forEach((cell) => {
       const { arrived, up } = fall(cell, seconds)
-      if (arrived === 0) return
+      const { fallen, down } = leap(cell, progress)
+      if (arrived === 0 || fallen === 1) return
 
       const home = {
         x: ((cell.column + 0.5) / COLUMNS) * size,
-        y: ((cell.row + 0.5) / ROWS - up) * size,
+        y: ((cell.row + 0.5) / ROWS - up + down) * size,
       }
       const place = pushAway(home, center, radius)
-      const letter = arrived < 0.8 ? cell.price : cell.letter
+      const isMoving = arrived < 0.8 || fallen > 0.05
+      const letter = isMoving ? cell.price : cell.letter
       const alpha = cell.light * 1.6 * arrived
       stamp(letter, cell.pink, place.x, place.y, alpha)
 
-      if (cell.loose && arrived === 1) {
+      if (cell.loose && arrived === 1 && progress === 0) {
         // flight goes from 0 to 1 again and again
         const flight = (seconds * 0.08 + cell.delay) % 1
         const x = home.x + flight ** 2 * size * 0.3
@@ -186,7 +201,7 @@ export function useCodePortrait() {
   }
 
   // The lens follows the mouse. When the mouse is far (or on phones), it walks over my face
-  function moveLens(element, seconds) {
+  function moveLens(element, seconds, progress) {
     const target = isOver(mouse)
       ? mouse
       : {
@@ -197,6 +212,8 @@ export function useCodePortrait() {
     lens.y += (target.y - lens.y) * 0.16
     element.style.setProperty('--lens-x', `${lens.x * 100}%`)
     element.style.setProperty('--lens-y', `${lens.y * 100}%`)
+    // When we scroll, the lens grows until all my face is code
+    element.style.setProperty('--lens-size', `${15 + limit(progress / 0.3) ** 2 * 285}cqw`)
   }
 
   function onPointerMove(event, element) {
@@ -208,7 +225,8 @@ export function useCodePortrait() {
     }
   }
 
-  function start(element, canvas, cells) {
+  // getProgress is a function, so we always read the latest scroll
+  function start(element, canvas, cells, getProgress) {
     const beginning = performance.now()
     const quiet = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     stop()
@@ -217,7 +235,7 @@ export function useCodePortrait() {
     if (quiet) {
       resize(canvas)
       lens = { x: -1, y: -1 }
-      draw(canvas, cells, 10)
+      draw(canvas, cells, 10, 0)
       return
     }
 
@@ -228,8 +246,8 @@ export function useCodePortrait() {
 
       const seconds = (now - beginning) / 1000
       resize(canvas)
-      moveLens(element, seconds)
-      draw(canvas, cells, seconds)
+      moveLens(element, seconds, getProgress())
+      draw(canvas, cells, seconds, getProgress())
     }
 
     frame = requestAnimationFrame(loop)

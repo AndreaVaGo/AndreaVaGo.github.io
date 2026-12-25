@@ -1,7 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import PhotoCopier from '@/components/PhotoCopier.vue'
-import TacticalLink from '@/components/TacticalLink.vue'
+import { useHeavyLetters } from '@/composables/useHeavyLetters'
 import { useLanguageStore } from '@/stores/language'
 
 const languageStore = useLanguageStore()
@@ -12,177 +11,108 @@ const year = new Date().getFullYear()
 const LINKEDIN = 'https://www.linkedin.com/in/andrea-vallina-gonzalez/'
 const GITHUB = 'https://github.com/AndreaVaGo'
 
-// Each letter of the title waves a little after the one before.
-// Letters are grouped in words, so a word never breaks in two lines.
-const words = computed(() => {
-  let index = 0
-  return contact.value.title.split(' ').map((word) =>
-    [...word].map((letter) => ({ letter, delay: `${index++ * 0.08}s` })),
-  )
-})
+const { title } = useHeavyLetters()
+const letters = computed(() => [...contact.value.title])
 </script>
 
 <template>
   <section id="contact" class="contact" aria-labelledby="contact-title">
-    <div class="container contact__inner">
-      <div class="contact__text">
-        <p class="section-label">{{ contact.label }}</p>
-
-        <h2 id="contact-title" class="contact__title" :aria-label="contact.title">
-          <template v-for="(word, wordIndex) in words" :key="wordIndex">
-            <span class="contact__word" aria-hidden="true">
-              <span
-                v-for="(item, index) in word"
-                :key="index"
-                class="contact__letter"
-                :style="{ '--delay': item.delay }"
-                >{{ item.letter }}</span
-              >
-            </span>
-            {{ ' ' }}
-          </template>
+    <div class="container">
+      <!-- Screen readers read the aria-label, not the loose letters -->
+      <div class="contact__heading">
+        <h2
+          id="contact-title"
+          ref="title"
+          class="contact__title"
+          :aria-label="contact.title"
+          :style="{ '--letters': letters.length }"
+        >
+          <span v-for="(letter, index) in letters" :key="index" data-letter aria-hidden="true">{{
+            letter
+          }}</span>
         </h2>
+      </div>
 
+      <div class="contact__content">
         <p class="contact__intro">{{ contact.intro }}</p>
 
         <div class="contact__links">
-          <TacticalLink :href="LINKEDIN" primary external>LinkedIn ↗</TacticalLink>
-          <TacticalLink :href="GITHUB" external>GitHub ↗</TacticalLink>
+          <a :href="LINKEDIN" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a :href="GITHUB" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
 
-      <PhotoCopier :value="LINKEDIN" :texts="contact.copier" />
+      <footer class="contact__footer">
+        © {{ year }} Andrea Vallina González. {{ footer.madeWith }}
+      </footer>
     </div>
-
-    <footer class="footer">
-      <p class="footer__name" aria-hidden="true">ANDREA</p>
-      <p class="container footer__line">
-        © {{ year }} Andrea Vallina González · {{ footer.madeWith }} ·
-        <span class="footer__tests">✓ {{ footer.tests }}</span>
-      </p>
-    </footer>
   </section>
 </template>
 
 <style scoped>
 .contact {
-  padding: 80px 0 0;
-  border-top: 1px solid var(--color-border-soft);
+  padding: clamp(80px, 10vw, 150px) 0 32px;
+  overflow: clip;
+  font-family: var(--font-display);
 }
 
-.contact__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 56px;
-  align-items: center;
+/* cqw is the width of this box: 100cqw is all of it */
+.contact__heading {
+  container-type: inline-size;
 }
 
-.contact__text .section-label {
-  margin: 0;
-}
-
-/* Big title where every letter waves */
+/* A long title needs smaller letters to fit in one line */
 .contact__title {
-  margin: 20px 0 0;
-  font-size: clamp(52px, 8vw, 108px);
-  font-weight: 800;
-  letter-spacing: -0.05em;
-  line-height: 1;
+  margin: 0;
+  font-size: calc(174cqw / var(--letters));
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+  text-transform: lowercase;
+  white-space: pre;
 }
 
-.contact__word {
-  display: inline-block;
-  white-space: nowrap;
-}
-
-.contact__letter {
-  display: inline-block;
-  animation: wave 2.4s ease-in-out var(--delay) infinite;
-}
-
-/* The question mark at the end in pink */
-.contact__word:last-of-type .contact__letter:last-child {
-  color: var(--color-accent);
+.contact__content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px 80px;
+  margin-top: 40px;
 }
 
 .contact__intro {
+  flex: 1 1 320px;
   max-width: 480px;
-  margin: 24px 0 0;
-  color: var(--color-muted);
-  font-size: 18px;
-  line-height: 1.6;
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: 20px;
+  line-height: 1.5;
 }
 
 .contact__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 32px;
+  gap: 8px 40px;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
 }
 
-/* ============ Footer ============ */
-.footer {
-  margin-top: 96px;
-  padding-bottom: 32px;
-  overflow: hidden;
+.contact__links a {
+  padding: 8px 0;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: color 0.3s ease;
 }
 
-/* Giant name made of moving pink dots */
-.footer__name {
-  margin: 0;
-  background-image: radial-gradient(circle, var(--color-accent) 2.2px, transparent 2.8px);
-  background-size: 9px 9px;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  font-size: clamp(90px, 24vw, 330px);
-  font-weight: 800;
-  letter-spacing: -0.06em;
-  line-height: 0.85;
-  text-align: center;
-  animation: dots 6s linear infinite;
-  transition: background-size 0.5s var(--ease-bounce);
+.contact__links a:hover {
+  color: var(--color-accent);
 }
 
-.footer__name:hover {
-  background-size: 15px 15px;
-}
-
-.footer__line {
-  margin-top: 24px;
+.contact__footer {
+  margin-top: 80px;
   color: var(--color-muted);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  text-align: center;
-}
-
-.footer__tests {
-  color: var(--color-success);
-}
-
-@keyframes wave {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
-}
-
-@keyframes dots {
-  to {
-    background-position: 40px 20px;
-  }
-}
-
-@media (max-width: 860px) {
-  .contact__inner {
-    grid-template-columns: 1fr;
-  }
-
-  .contact :deep(.copier) {
-    justify-self: center;
-  }
+  font-size: 15px;
 }
 </style>

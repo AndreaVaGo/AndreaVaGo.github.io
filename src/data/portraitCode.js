@@ -8,3 +8,6 @@ export const portraitCode = [
   '<template><RouterView /></template>',
   'if (test.isRed()) { keepGoing(); }',
 ].join(' ')
+
+// While the letters fall they are shop prices, and they become code when they arrive
+export const shopPrices = '12,95 3,50 0,99 TOTAL 24,00 x2 7,25'

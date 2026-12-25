@@ -88,3 +88,13 @@ test('shows all my journey as a list for people who prefer less motion', async (
   await expect(page.locator('#journey').getByRole('listitem')).toHaveCount(7)
   await expect(page.getByRole('heading', { level: 3, name: 'Full Stack Developer' })).toBeVisible()
 })
+
+test('shows my tools and my certificates', async ({ page }) => {
+  await page.goto('/')
+  const skills = page.locator('#skills')
+
+  await skills.getByRole('heading', { name: 'Certificados' }).scrollIntoViewIfNeeded()
+
+  await expect(skills.getByRole('listitem').filter({ hasText: 'IA con Claude' })).toBeVisible()
+  await expect(skills.getByRole('heading', { level: 3 })).toHaveCount(3)
+})
